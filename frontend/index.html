@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian SQL — Multi-Agent Database AI Agent (SQL + NoSQL)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-lowest": "#060d20",
+            "surface-container-low": "#131b2e",
+            "surface-container": "#171f33",
+            "surface-container-high": "#222a3e",
+            "surface-container-highest": "#2d3449",
+            "background": "#0b1326",
+            "surface": "#0b1326",
+            "on-surface": "#dbe2fd",
+            "on-surface-variant": "#c7c4d7",
+            "outline": "#908fa0",
+            "outline-variant": "#464554",
+            "primary": "#c0c1ff",
+            "primary-container": "#8083ff",
+            "on-primary": "#1000a9",
+            "secondary": "#4cd7f6",
+            "tertiary": "#4edea3",
+            "error": "#ffb4ab",
+            "error-container": "#93000a"
+          },
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #0b1326; color: #dbe2fd; font-family: 'Inter', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #2d3449; border-radius: 3px; }
+  </style>
+</head>
+<body class="antialiased min-h-screen">
+  <!-- Persistent Sidebar (Stitch Obsidian Data Engine Shell) -->
+  <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest border-r border-[#232f48] z-40 flex flex-col justify-between p-4">
+    <div class="flex flex-col gap-5">
+      <div class="flex items-center gap-2.5 px-1">
+        <div class="w-8 h-8 rounded-lg bg-surface-container-high border border-[#232f48] flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-[18px]">terminal</span>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-on-surface leading-tight">Obsidian SQL</div>
+          <div class="font-mono text-[10px] text-outline-variant uppercase tracking-wider">Agentic DB Core</div>
+        </div>
+      </div>
+
+      <div class="h-px bg-[#232f48]"></div>
+
+      <nav class="flex flex-col gap-1" id="sidebar-nav">
+        <button data-view="query-studio" class="nav-btn flex items-center gap-3 px-3 py-2 rounded text-left text-sm font-medium bg-surface-container-high text-on-surface">
+          <span class="material-symbols-outlined text-[18px]">code_blocks</span>
+          <span>Query Studio</span>
+        </button>
+        <button data-view="connections" class="nav-btn flex items-center gap-3 px-3 py-2 rounded text-left text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[18px]">hub</span>
+          <span>Connections / BYO-DB</span>
+        </button>
+        <button data-view="memory" class="nav-btn flex items-center gap-3 px-3 py-2 rounded text-left text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[18px]">neurology</span>
+          <span>Memory &amp; Glossary</span>
+        </button>
+        <button data-view="audit" class="nav-btn flex items-center gap-3 px-3 py-2 rounded text-left text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[18px]">history_edu</span>
+          <span>Audit Log</span>
+        </button>
+      </nav>
+
+      <div class="flex flex-col gap-2 mt-2">
+        <div class="flex items-center justify-between px-1">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-outline">Active Connections</span>
+          <span class="font-mono text-[10px] text-tertiary flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+            <span id="sidebar-conn-count">0 Live</span>
+          </span>
+        </div>
+        <div id="sidebar-connections" class="flex flex-col gap-1.5 max-h-60 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2 pt-3 border-t border-[#232f48]">
+      <div class="flex items-center justify-between p-2 rounded bg-surface-container-low border border-[#232f48]">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[16px] text-primary">lock</span>
+          <span class="font-mono text-[11px] text-on-surface-variant">Read-Only Verified</span>
+        </div>
+        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container text-tertiary">Enforced</span>
+      </div>
+      <div class="flex items-center justify-between px-1 font-mono text-[10px] text-outline">
+        <span>LangGraph + Gemini</span>
+        <span>v1.0.0</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Shell -->
+  <div class="pl-64">
+    <!-- Top Header -->
+    <header class="sticky top-0 h-14 bg-surface-container-lowest/85 backdrop-blur border-b border-[#232f48] z-30 flex items-center justify-between px-6">
+      <div class="flex items-center gap-3">
+        <div class="font-mono text-xs flex items-center gap-1.5">
+          <span class="text-outline">obsidian-mesh</span>
+          <span class="text-outline-variant">/</span>
+          <span class="text-secondary">agent-coordinator</span>
+          <span class="text-outline-variant">/</span>
+          <span class="text-on-surface" id="header-active-view">query-studio</span>
+        </div>
+        <div class="h-4 w-px bg-[#232f48]"></div>
+        <div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container border border-[#232f48] font-mono text-[11px] text-on-surface-variant">
+          <span class="material-symbols-outlined text-[14px] text-tertiary">verified_user</span>
+          <span>Zero-Trust</span>
+          <span class="text-outline-variant">•</span>
+          <span>AST Validated</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 font-mono text-[11px]">
+        <div class="px-2.5 py-1 rounded bg-surface-container-low border border-[#232f48] flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+          <span class="text-outline-variant">Tenant:</span>
+          <span class="text-on-surface" id="tenant-badge">tenant_demo</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6 max-w-[1600px] mx-auto">
+      <!-- VIEW 1: QUERY STUDIO -->
+      <section id="view-query-studio" class="flex flex-col gap-4">
+        <!-- Query & Control Bar -->
+        <div class="bg-surface-container border border-[#232f48] rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-surface-container-high border border-[#232f48] flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-semibold text-on-surface">Agentic SQL &amp; NoSQL Studio</span>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary">9-Node LangGraph</span>
+                </div>
+                <div class="text-xs text-outline">Natural-language questions over PostgreSQL, SQLite, MySQL, and MongoDB with layered verification</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded bg-surface-container-low border border-[#232f48] cursor-pointer text-xs font-mono">
+                <input id="show-pii-toggle" type="checkbox" class="accent-[#6366f1]" />
+                <span class="material-symbols-outlined text-[15px] text-tertiary">shield</span>
+                <span>Show PII</span>
+              </label>
+              <button id="run-query-btn" class="flex items-center gap-1.5 px-4 py-1.5 rounded bg-[#6366f1] hover:bg-[#4f46e5] text-white font-mono text-xs font-medium transition-colors">
+                <span class="material-symbols-outlined text-[16px]">play_arrow</span>
+                <span>Run Query</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center bg-surface-container-lowest border border-[#232f48] rounded-lg px-3 py-2 focus-within:border-[#6366f1]">
+            <span class="material-symbols-outlined text-[18px] text-primary mr-2">neurology</span>
+            <input id="query-input" type="text" class="w-full bg-transparent text-sm text-on-surface focus:outline-none placeholder:text-outline-variant" placeholder="Ask a question across your connected SQL &amp; MongoDB databases..." value="How many Rock tracks are in the database?" />
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap" id="connection-selector-pills"></div>
+        </div>
+
+        <!-- 9-Step LangGraph Pipeline Trace -->
+        <div class="bg-surface-container border border-[#232f48] rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-outline flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[15px] text-tertiary">alt_route</span>
+              LangGraph Pipeline &amp; Trust Zone Trace
+            </span>
+            <span id="pipeline-telemetry" class="font-mono text-[11px] text-outline-variant">Ready</span>
+          </div>
+          <div id="pipeline-trace-bar" class="grid grid-cols-3 md:grid-cols-9 gap-2"></div>
+        </div>
+
+        <!-- Split Results Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Left: Answer + Verifier + Generated Queries -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <div class="bg-surface-container border border-[#232f48] rounded-lg p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-outline">Quarantined Composer Answer</span>
+                <span id="verifier-badge" class="font-mono text-xs px-2 py-0.5 rounded bg-surface-container-high text-outline-variant">—</span>
+              </div>
+              <p id="answer-text" class="text-sm text-on-surface leading-relaxed">Run a query to see the verified answer and trust breakdown.</p>
+              <div id="verifier-breakdown" class="grid grid-cols-2 gap-2 pt-2 border-t border-[#232f48] hidden"></div>
+            </div>
+
+            <div class="bg-surface-container border border-[#232f48] rounded-lg p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-outline">Generated Query (SQL / MongoDB)</span>
+                <button id="copy-query-btn" class="font-mono text-[11px] px-2 py-0.5 rounded bg-surface-container-high hover:bg-[#2d3449] text-on-surface-variant">Copy</button>
+              </div>
+              <pre id="generated-query-code" class="bg-surface-container-lowest border border-[#232f48] rounded p-3 font-mono text-xs text-secondary overflow-x-auto whitespace-pre-wrap">-- No query executed yet</pre>
+            </div>
+          </div>
+
+          <!-- Right: Structured Results Table -->
+          <div class="lg:col-span-7 bg-surface-container border border-[#232f48] rounded-lg p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs uppercase tracking-wider text-outline">Query Results</span>
+                <span id="results-count-badge" class="font-mono text-[11px] px-2 py-0.5 rounded bg-surface-container-high text-tertiary">0 rows</span>
+              </div>
+              <button id="export-csv-btn" class="font-mono text-[11px] px-2.5 py-1 rounded bg-surface-container-low border border-[#232f48] hover:bg-surface-container-high text-on-surface">Export CSV</button>
+            </div>
+            <div class="overflow-x-auto border border-[#232f48] rounded bg-surface-container-lowest max-h-[460px]">
+              <table class="w-full text-left border-collapse" id="results-table">
+                <thead class="bg-[#121a2d] border-b border-[#232f48] font-mono text-[11px] text-outline"></thead>
+                <tbody class="divide-y divide-[#232f48] text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CONNECTIONS / BYO-DB -->
+      <section id="view-connections" class="hidden flex-col gap-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <h1 class="text-xl font-semibold text-on-surface">Bring-Your-Own-Database Connections</h1>
+            <p class="text-xs text-outline">SSRF-checked, Fernet-encrypted credentials with verified read-only roles and per-table allowlists.</p>
+          </div>
+          <button id="open-add-conn-btn" class="flex items-center gap-1.5 px-4 py-2 rounded bg-[#6366f1] hover:bg-[#4f46e5] text-white font-mono text-xs font-medium">
+            <span class="material-symbols-outlined text-[16px]">add</span>
+            <span>Add Database Connection</span>
+          </button>
+        </div>
+
+        <div id="connections-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Allowlist Editor -->
+        <div id="allowlist-panel" class="bg-surface-container border border-[#232f48] rounded-lg p-4 hidden flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-semibold text-on-surface" id="allowlist-title">Allowlist Configuration</h2>
+              <p class="text-xs text-outline">Select which tables or collections the AI agents may access.</p>
+            </div>
+            <button id="save-allowlist-btn" class="px-3 py-1.5 rounded bg-tertiary/20 border border-tertiary/40 text-tertiary font-mono text-xs hover:bg-tertiary/30">Save Allowlist</button>
+          </div>
+          <div id="allowlist-items" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: MEMORY & GLOSSARY -->
+      <section id="view-memory" class="hidden flex-col gap-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <h1 class="text-xl font-semibold text-on-surface">Memory &amp; Semantic Glossary</h1>
+            <p class="text-xs text-outline">Business term definitions and anti-poisoning promotion queue for verified few-shot examples.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Glossary -->
+          <div class="bg-surface-container border border-[#232f48] rounded-lg p-4 flex flex-col gap-3">
+            <h2 class="text-sm font-semibold text-on-surface">Semantic Glossary</h2>
+            <form id="glossary-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="glossary-conn-select" class="bg-surface-container-lowest border border-[#232f48] rounded px-2 py-1.5 text-xs font-mono"></select>
+              <input id="glossary-term-input" type="text" placeholder="Term (e.g. revenue)" class="bg-surface-container-lowest border border-[#232f48] rounded px-2 py-1.5 text-xs" required />
+              <div class="flex gap-1">
+                <input id="glossary-def-input" type="text" placeholder="Definition" class="w-full bg-surface-container-lowest border border-[#232f48] rounded px-2 py-1.5 text-xs" required />
+                <button type="submit" class="px-3 py-1.5 rounded bg-[#6366f1] text-white font-mono text-xs">Add</button>
+              </div>
+            </form>
+            <div id="glossary-list" class="flex flex-col gap-2 max-h-96 overflow-y-auto"></div>
+          </div>
+
+          <!-- Verified Examples Promotion Queue -->
+          <div class="bg-surface-container border border-[#232f48] rounded-lg p-4 flex flex-col gap-3">
+            <h2 class="text-sm font-semibold text-on-surface">Verified Example Promotion Queue</h2>
+            <p class="text-xs text-outline">Candidate queries require Verifier score ≥ 0.90 and explicit approval before entering few-shot RAG memory.</p>
+            <div id="examples-list" class="flex flex-col gap-2 max-h-96 overflow-y-auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: AUDIT LOG -->
+      <section id="view-audit" class="hidden flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-semibold text-on-surface">Security &amp; Execution Audit Log</h1>
+            <p class="text-xs text-outline">Deterministic trace of Guard blocks, Validator rejections, Verifier scores, and Executor timings.</p>
+          </div>
+          <button id="refresh-audit-btn" class="px-3 py-1.5 rounded bg-surface-container border border-[#232f48] font-mono text-xs hover:bg-surface-container-high">Refresh</button>
+        </div>
+        <div class="bg-surface-container border border-[#232f48] rounded-lg overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-[#121a2d] border-b border-[#232f48] font-mono text-[11px] text-outline">
+              <tr>
+                <th class="p-3">Time</th>
+                <th class="p-3">Event</th>
+                <th class="p-3">Agent</th>
+                <th class="p-3">Summary</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body" class="divide-y divide-[#232f48] text-xs font-mono"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Connection Modal -->
+  <div id="add-conn-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-surface-container border border-[#3b4b6b] rounded-lg max-w-lg w-full p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold text-on-surface">Connect BYO Database</h3>
+        <button id="close-add-conn-btn" class="text-outline hover:text-on-surface">✕</button>
+      </div>
+      <form id="add-conn-form" class="flex flex-col gap-3 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-mono text-[11px] text-outline">Display Name</label>
+            <input name="name" required placeholder="Analytics Postgres" class="w-full mt-1 bg-surface-container-lowest border border-[#232f48] rounded px-2.5 py-1.5 text-on-surface" />
+          </div>
+          <div>
+            <label class="font-mono text-[11px] text-outline">Engine</label>
+            <select name="engine" class="w-full mt-1 bg-surface-container-lowest border border-[#232f48] rounded px-2.5 py-1.5 text-on-surface">
+              <option value="postgres">PostgreSQL</option>
+              <option value="mysql">MySQL</option>
+              <option value="sqlite">SQLite</option>
+              <option value="mongo">MongoDB</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <label class="font-mono text-[11px] text-outline">Host (blank for SQLite)</label>
+            <input name="host" placeholder="db.example.com" class="w-full mt-1 bg-surface-container-lowest border border-[#232f48] rounded px-2.5 py-1.5 text-on-surface" />
+          </div>
+          <div>
+            <label class="font-mono text-[11px] text-outline">Port</label>
+            <input name="port" type="number" placeholder="5432" class="w-full mt-1 bg-surface-container-lowest border border-[#232f48] rounded px-2.5 py-1.5 text-on-surface" />
+          </div>
+        </div>
+        <div>
+          <label class="font-mono text-[11px] text-outline">Database Name / SQLite Path</label>
+          <input name="database" required placeholder="analytics_db" class="w-full mt-1 bg-surface-container-lowest border border-[#232f48] rounded px-2.5 py-1.5 text-on-surface" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-mono text-[11px] text-outline">Username</label>
+            <input name="username" placeholder="ai_reader" class="w-full mt-1 bg-surface-container-lowest border border-[#232f48] rounded px-2.5 py-1.5 text-on-surface" />
+          </div>
+          <div>
+            <label class="font-mono text-[11px] text-outline">Password</label>
+            <input name="password" type="password" placeholder="••••••" class="w-full mt-1 bg-surface-container-lowest border border-[#232f48] rounded px-2.5 py-1.5 text-on-surface" />
+          </div>
+        </div>
+        <pre class="bg-surface-container-lowest border border-[#232f48] rounded p-2.5 font-mono text-[10px] text-tertiary overflow-x-auto">CREATE ROLE ai_reader LOGIN PASSWORD '...';
+GRANT CONNECT ON DATABASE mydb TO ai_reader;
+GRANT USAGE ON SCHEMA public TO ai_reader;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO ai_reader;</pre>
+        <div id="add-conn-error" class="text-error font-mono text-[11px] hidden"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-add-conn-btn" class="px-3 py-1.5 rounded bg-surface-container-high text-xs">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded bg-[#6366f1] hover:bg-[#4f46e5] text-white font-mono text-xs">Verify &amp; Connect</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

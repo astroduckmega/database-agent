@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed":"#001f26","on-primary-fixed-variant":"#2f2ebe","surface-tint":"#c0c1ff","tertiary-container":"#00885d","primary-fixed":"#e1e0ff","error-container":"#93000a","on-secondary":"#003640","surface-container-lowest":"#060d20","primary-container":"#8083ff","on-error":"#690005","secondary-fixed-dim":"#4cd7f6","tertiary":"#4edea3","on-tertiary-fixed-variant":"#005236","inverse-surface":"#dbe2fd","on-tertiary-container":"#000703","on-surface":"#dbe2fd","primary-fixed-dim":"#c0c1ff","surface-dim":"#0b1326","on-tertiary-fixed":"#002113","surface-container":"#171f33","on-secondary-fixed-variant":"#004e5c","on-background":"#dbe2fd","surface-container-high":"#222a3e","on-primary":"#1000a9","outline":"#908fa0","surface-variant":"#2d3449","secondary":"#4cd7f6","on-tertiary":"#003824","surface-bright":"#31394e","secondary-container":"#03b5d3","background":"#0b1326","on-secondary-container":"#00424e","tertiary-fixed":"#6ffbbe","on-primary-container":"#0d0096","tertiary-fixed-dim":"#4edea3","on-primary-fixed":"#07006c","on-surface-variant":"#c7c4d7","inverse-on-surface":"#283044","outline-variant":"#464554","secondary-fixed":"#acedff","on-error-container":"#ffdad6","surface-container-highest":"#2d3449","inverse-primary":"#494bd6","primary":"#c0c1ff","surface-container-low":"#131b2e","surface":"#0b1326","error":"#ffb4ab"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-sm":"0.5rem","space-xl":"1.5rem","space-lg":"1rem","space-md":"0.75rem","margin":"1rem","space-xs":"0.25rem","gutter-md":"1rem","gutter":"0.75rem","margin-lg":"1.5rem"},fontFamily:{"code-md":["JetBrains Mono"],"label-md":["JetBrains Mono"],"body-lg":["Inter"],"headline-md":["Inter"],"headline-xl":["Inter"],"body-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"label-sm":["JetBrains Mono"],"code-sm":["JetBrains Mono"],"headline-sm":["Inter"],"headline-xl-mobile":["Inter"],"code-lg":["JetBrains Mono"]},fontSize:{"code-md":["12px",{"lineHeight":"18px","letterSpacing":"0","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-lg":["15px",{"lineHeight":"22px","letterSpacing":"0","fontWeight":"400"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["13px",{"lineHeight":"18px","letterSpacing":"0","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["10px",{"lineHeight":"12px","letterSpacing":"0.05em","fontWeight":"600"}],"code-sm":["11px",{"lineHeight":"14px","letterSpacing":"0","fontWeight":"400"}],"headline-sm":["15px",{"lineHeight":"20px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"code-lg":["14px",{"lineHeight":"22px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest z-50 flex flex-col justify-between p-space-md"><div class="flex flex-col gap-space-lg"><div class="flex items-center gap-space-sm px-space-xs py-space-xs"><div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]">terminal</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">Obsidian SQL</span><span class="font-label-sm text-label-sm text-outline-variant tracking-wider uppercase mt-space-xs">Agentic DB Core</span></div></div><div class="h-px w-full bg-surface-container-high"></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-headline-sm relative before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-1 before:bg-primary before:rounded-r shadow-[inset_0_0_12px_rgba(99,102,241,0.15)]"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="query-studio" href="#"><span class="font-headline-sm text-headline-sm">Query Studio</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded bg-surface-container-high text-on-surface font-headline-sm relative before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-1 before:bg-primary before:rounded-r shadow-[inset_0_0_12px_rgba(99,102,241,0.15)] transition-colors" data-path="connections" href="#"><span class="font-headline-sm text-headline-sm">Connections / BYO-DB</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="memory-glossary" href="#"><span class="font-headline-sm text-headline-sm">Memory &amp; Glossary</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="audit-log" href="#"><span class="font-headline-sm text-headline-sm">Audit Log</span></a></nav><div class="flex flex-col gap-space-sm mt-space-sm"><div class="flex items-center justify-between px-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Active Connections</span><span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>2 Live</span></div><div class="flex flex-col gap-space-xs"><div class="flex items-center justify-between p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px] text-secondary">database</span><div class="flex flex-col"><span class="font-code-md text-code-md text-on-surface">Chinook SQL</span><span class="font-label-sm text-label-sm text-outline-variant">PostgreSQL 16.2</span></div></div><div class="flex items-center gap-space-xs px-1.5 py-0.5 rounded bg-surface-container-high"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm text-tertiary">online</span></div></div><div class="flex items-center justify-between p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px] text-secondary-fixed-dim">deployed_code</span><div class="flex flex-col"><span class="font-code-md text-code-md text-on-surface">Reviews NoSQL</span><span class="font-label-sm text-label-sm text-outline-variant">MongoDB Atlas</span></div></div><div class="flex items-center gap-space-xs px-1.5 py-0.5 rounded bg-surface-container-high"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm text-tertiary">online</span></div></div></div></div></div><div class="flex flex-col gap-space-sm"><div class="flex items-center justify-between p-space-sm rounded bg-surface-container-low"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px] text-primary">lock</span><span class="font-label-sm text-label-sm text-on-surface-variant">Read-Only Verified</span></div><span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container text-tertiary">Enforced</span></div><div class="flex items-center justify-between px-space-xs pt-space-xs"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-tertiary"></div><span class="font-code-sm text-code-sm text-outline-variant">Mesh: syn-9024</span></div><span class="font-code-sm text-code-sm text-outline">v0.14.8</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/80 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-code-md text-code-md"><span class="text-outline hover:text-on-surface transition-colors cursor-pointer">cluster-eu-west-1</span><span class="text-outline-variant">/</span><span class="text-secondary font-code-md">agent-coordinator</span><span class="text-outline-variant">/</span><span class="text-on-surface font-code-md">ast-synthesizer</span></div><div class="h-4 w-px bg-surface-container-high"></div><div class="flex items-center gap-space-xs px-space-sm py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-tertiary">verified_user</span><span>Production</span><span class="text-outline-variant">•</span><span class="text-outline">Read-Only</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-md px-space-sm py-1 rounded bg-surface-container-low"><div class="flex items-center gap-1.5 font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="text-outline-variant">Consensus:</span><span class="text-on-surface font-code-sm">99.8%</span></div><div class="h-3 w-px bg-surface-container-high"></div><div class="flex items-center gap-1.5 font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-secondary">speed</span><span class="text-outline-variant">Latency:</span><span class="text-secondary font-code-sm">1.8ms</span></div><div class="h-3 w-px bg-surface-container-high"></div><div class="flex items-center gap-1.5 font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-primary">psychology</span><span class="text-outline-variant">Agents:</span><span class="text-tertiary font-code-sm">3 Active</span></div></div><div class="flex items-center gap-space-xs"><button class="w-8 h-8 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[18px]">tune</span></button><button class="w-8 h-8 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[18px]">notifications</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 bg-background min-h-screen"><div class="flex flex-col w-full p-space-lg gap-space-lg text-on-surface">
+<!-- TOP CONTEXT & ORCHESTRATION HEADER -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-outline">
+<span class="hover:text-primary transition-colors cursor-pointer">Data Infrastructure</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary font-code-sm">Federation Fabric</span>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-code-sm">BYO-DB Orchestration</span>
+<span class="ml-space-sm px-1.5 py-0.5 rounded bg-surface-container-high text-tertiary font-label-sm text-label-sm">FERNET-256 ACTIVE</span>
+</div>
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="flex flex-col max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight flex items-center gap-space-sm">
+<span>Bring-Your-Own-Database Connections</span>
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+          Zero-trust agentic database federations with hardware-verified read-only roles, AST schema sandboxing, and Fernet-256 encrypted credential vaults.
+        </p>
+</div>
+<!-- Action Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2.5 text-outline text-[18px]">search</span>
+<input class="bg-surface-container-lowest text-on-surface font-code-sm text-code-sm rounded pl-8 pr-3 py-1.5 focus:outline-none focus:bg-surface-container-high transition-colors w-60 placeholder:text-outline-variant" placeholder="Search connections or hosts..." type="text"/>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shadow-[0_0_16px_rgba(128,131,255,0.35)] cursor-pointer" id="btn-open-modal">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Add Database Connection</span>
+</button>
+</div>
+</div>
+<!-- Engine Protocol Filter Bar & Telemetry Strip -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex items-center gap-1.5 p-1 rounded bg-surface-container-lowest">
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm transition-colors">All Protocols (3)</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>PostgreSQL
+        </button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>MongoDB
+        </button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>MySQL
+        </button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm transition-colors">SQLite</button>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm font-label-sm text-label-sm">
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-low">
+<span class="material-symbols-outlined text-[14px] text-tertiary">hub</span>
+<span class="text-outline-variant">Active Mesh:</span>
+<span class="text-tertiary font-code-sm">2 Nodes Online</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-low">
+<span class="material-symbols-outlined text-[14px] text-secondary">shield</span>
+<span class="text-outline-variant">SSRF Sandbox:</span>
+<span class="text-secondary font-code-sm">Enforced</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-low">
+<span class="material-symbols-outlined text-[14px] text-primary">data_object</span>
+<span class="text-outline-variant">Discovered Entities:</span>
+<span class="text-on-surface font-code-sm">14 Tables, 2 Colls</span>
+</div>
+<div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-low">
+<span class="material-symbols-outlined text-[14px] text-tertiary">policy</span>
+<span class="text-outline-variant">Agent Policy:</span>
+<span class="text-tertiary-fixed font-code-sm">6 Permitted</span>
+</div>
+</div>
+</div>
+</section>
+<!-- CONNECTED DATABASES CARDS GRID -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md">
+<!-- CARD 1: PostgreSQL (Active & Selected) -->
+<div class="flex flex-col justify-between p-space-md rounded bg-surface-container relative shadow-[0_0_24px_rgba(99,102,241,0.15)] bg-gradient-to-b from-surface-container to-surface-container-low transition-all">
+<div class="absolute -top-px left-4 right-4 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-secondary shadow-sm">
+<span class="material-symbols-outlined text-[20px]">database</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface">Chinook SQL</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+<span class="font-label-sm text-label-sm text-outline-variant">PostgreSQL 16.2 Enterprise</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-primary font-label-sm text-label-sm">Active Target</span>
+</div>
+<!-- Badges Cluster -->
+<div class="flex flex-wrap gap-1 mt-1">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">verified</span>SSRF Verified
+          </span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">lock</span>TLS 1.3
+          </span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">gavel</span>Read-Only Verified
+          </span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">security</span>Sandboxed
+          </span>
+</div>
+<!-- Monospace Connection Endpoint -->
+<div class="p-2 rounded bg-surface-container-lowest font-code-sm text-code-sm text-outline flex items-center justify-between">
+<span class="truncate text-on-surface-variant">pg-cluster-01.internal.eu-west-1.aws:5432/chinook_prod</span>
+<button class="text-outline hover:text-secondary transition-colors ml-2" title="Copy endpoint">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<!-- Stats Matrix -->
+<div class="grid grid-cols-2 gap-2 pt-1 font-label-sm text-label-sm">
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Discovered Tables</span>
+<span class="font-code-md text-code-md text-on-surface mt-0.5">11 Tables</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Permitted to AI</span>
+<span class="font-code-md text-code-md text-tertiary mt-0.5">5 Tables (45%)</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Schema Hash</span>
+<span class="font-code-sm text-code-sm text-outline mt-0.5 truncate">sha256:7f9a...3c21</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Mesh Latency</span>
+<span class="font-code-md text-code-md text-secondary mt-0.5 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>1.4ms
+            </span>
+</div>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="flex items-center justify-between pt-space-md mt-space-sm border-t border-surface-container-high/40">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Healthy • 0s ago</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">sync</span>Sync Schema
+          </button>
+</div>
+</div>
+</div>
+<!-- CARD 2: MongoDB Atlas (Online) -->
+<div class="flex flex-col justify-between p-space-md rounded bg-surface-container hover:bg-surface-container-high/60 transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-secondary-fixed-dim shadow-sm">
+<span class="material-symbols-outlined text-[20px]">deployed_code</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface">Customer Reviews</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+</div>
+<span class="font-label-sm text-label-sm text-outline-variant">MongoDB Atlas v7.0</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-outline-variant font-label-sm text-label-sm">Secondary</span>
+</div>
+<!-- Badges Cluster -->
+<div class="flex flex-wrap gap-1 mt-1">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">verified</span>SSRF Verified
+          </span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">lock</span>TLS 1.3
+          </span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">gavel</span>Read-Only Verified
+          </span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-primary-fixed-dim font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">schema</span>Sharded Replica
+          </span>
+</div>
+<!-- Connection Endpoint -->
+<div class="p-2 rounded bg-surface-container-lowest font-code-sm text-code-sm text-outline flex items-center justify-between">
+<span class="truncate text-on-surface-variant">atlas-cluster.mongodb.net:27017/analytics_reviews</span>
+<button class="text-outline hover:text-secondary transition-colors ml-2" title="Copy endpoint">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<!-- Stats Matrix -->
+<div class="grid grid-cols-2 gap-2 pt-1 font-label-sm text-label-sm">
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Collections</span>
+<span class="font-code-md text-code-md text-on-surface mt-0.5">2 Detected</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Permitted to AI</span>
+<span class="font-code-md text-code-md text-tertiary mt-0.5">1 Collection</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Document Count</span>
+<span class="font-code-md text-code-md text-on-surface mt-0.5">48.2k Docs</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Schema Hash</span>
+<span class="font-code-sm text-code-sm text-outline mt-0.5 truncate">sha256:d48e...09a1</span>
+</div>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="flex items-center justify-between pt-space-md mt-space-sm border-t border-surface-container-high/40">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Healthy • 2m ago</span>
+</div>
+<button class="px-2 py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">sync</span>Sync Schema
+        </button>
+</div>
+</div>
+<!-- CARD 3: MySQL 8.4 (Pending Verification) -->
+<div class="flex flex-col justify-between p-space-md rounded bg-surface-container/60 hover:bg-surface-container transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-error shadow-sm">
+<span class="material-symbols-outlined text-[20px]">dns</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface">Staging E-Commerce</span>
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+</div>
+<span class="font-label-sm text-label-sm text-outline-variant">MySQL 8.4 Distributed</span>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-error font-label-sm text-label-sm">Requires Action</span>
+</div>
+<!-- Badges Cluster -->
+<div class="flex flex-wrap gap-1 mt-1">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-error font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">warning</span>Read-Only Pending
+          </span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">lock</span>TLS 1.3
+          </span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container-lowest text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[12px]">verified</span>SSRF Verified
+          </span>
+</div>
+<!-- Connection Endpoint -->
+<div class="p-2 rounded bg-surface-container-lowest font-code-sm text-code-sm text-outline flex items-center justify-between">
+<span class="truncate text-on-surface-variant">mysql-stage-node.us-east-2.internal:3306/shop_staging</span>
+<button class="text-outline hover:text-secondary transition-colors ml-2" title="Copy endpoint">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+</button>
+</div>
+<!-- Stats Matrix -->
+<div class="grid grid-cols-2 gap-2 pt-1 font-label-sm text-label-sm">
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Discovered Tables</span>
+<span class="font-code-md text-code-md text-on-surface mt-0.5">28 Tables</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Permitted to AI</span>
+<span class="font-code-md text-code-md text-error mt-0.5">0 (Locked)</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Quorum Status</span>
+<span class="font-code-sm text-code-sm text-error mt-0.5">Unverified Role</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low flex flex-col">
+<span class="text-outline-variant">Schema Hash</span>
+<span class="font-code-sm text-code-sm text-outline mt-0.5 truncate">sha256:b12c...88ff</span>
+</div>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="flex items-center justify-between pt-space-md mt-space-sm border-t border-surface-container-high/40">
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-error">
+<span class="material-symbols-outlined text-[14px]">sync_problem</span>
+<span>Role Audit Incomplete</span>
+</div>
+<button class="px-2 py-1 rounded bg-error-container/40 hover:bg-error-container text-error font-label-sm text-label-sm flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[14px]">admin_panel_settings</span>Verify Role
+        </button>
+</div>
+</div>
+</section>
+<!-- DETAILED MANAGEMENT SPLIT VIEW -->
+<section class="flex flex-col rounded bg-surface-container-low overflow-hidden">
+<!-- Panel Super Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between px-space-md py-space-sm bg-surface-container gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Target Configuration:</span>
+<span class="font-code-md text-code-md text-secondary">Chinook SQL (PostgreSQL 16.2)</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-tertiary font-label-sm text-label-sm">AST Policy v3.8</span>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm">
+<span class="text-outline-variant font-code-sm">Target UUID: 8e1b-4f91-a602</span>
+<div class="h-3 w-px bg-surface-container-high"></div>
+<span class="text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock_clock</span>Quorum Active
+        </span>
+</div>
+</div>
+<!-- Split Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 min-h-[520px]">
+<!-- LEFT 7 COLS: Schema & Column Allowlist Editor -->
+<div class="lg:col-span-7 flex flex-col p-space-md gap-space-sm bg-surface-container-lowest/50">
+<!-- Search & Batch Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-outline text-[16px]">filter_list</span>
+<input class="w-full bg-surface-container-lowest text-on-surface font-code-sm text-code-sm rounded pl-8 pr-3 py-1.5 focus:outline-none focus:bg-surface-container transition-colors placeholder:text-outline-variant" placeholder="Filter schema tables or columns..." type="text"/>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-colors">
+              Select All Safe
+            </button>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-secondary font-label-sm text-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">visibility_off</span>Mask PII
+            </button>
+<button class="px-2 py-1 rounded bg-surface-container hover:bg-surface-container-high text-primary font-label-sm text-label-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">file_download</span>Export AST
+            </button>
+</div>
+</div>
+<div class="flex items-center justify-between px-space-xs text-outline font-label-sm text-label-sm">
+<span>SCHEMA STRUCTURE &amp; COLUMN POLICIES</span>
+<span>AGENT EXPOSURE STATUS</span>
+</div>
+<!-- Hierarchical Tree Container -->
+<div class="flex flex-col gap-1.5 overflow-y-auto max-h-[440px] pr-1">
+<!-- Tree Item 1: customer (Expanded) -->
+<div class="flex flex-col rounded bg-surface-container-low overflow-hidden">
+<div class="flex items-center justify-between p-space-sm bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">expand_more</span>
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary accent-primary cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-secondary">table_chart</span>
+<span class="font-code-md text-code-md text-on-surface font-medium">customer</span>
+<span class="text-outline-variant font-code-sm text-code-sm">(public)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-tertiary font-label-sm text-label-sm">4 of 6 Permitted</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm">PII Masked</span>
+</div>
+</div>
+<!-- Child Columns -->
+<div class="flex flex-col pl-9 pr-space-md py-2 gap-1.5 bg-surface-container-lowest/80 font-code-sm text-code-sm">
+<label class="flex items-center justify-between py-0.5 hover:bg-surface-container-low px-1.5 rounded cursor-pointer">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface">customer_id</span>
+<span class="text-outline-variant font-label-sm">INT PRIMARY KEY</span>
+</div>
+<span class="text-tertiary font-label-sm">Permitted</span>
+</label>
+<label class="flex items-center justify-between py-0.5 hover:bg-surface-container-low px-1.5 rounded cursor-pointer">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface">first_name</span>
+<span class="text-outline-variant font-label-sm">VARCHAR(40)</span>
+</div>
+<span class="text-tertiary font-label-sm">Permitted</span>
+</label>
+<label class="flex items-center justify-between py-0.5 hover:bg-surface-container-low px-1.5 rounded cursor-pointer">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface">last_name</span>
+<span class="text-outline-variant font-label-sm">VARCHAR(20)</span>
+</div>
+<span class="text-tertiary font-label-sm">Permitted</span>
+</label>
+<label class="flex items-center justify-between py-0.5 hover:bg-surface-container-low px-1.5 rounded cursor-pointer">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface">country</span>
+<span class="text-outline-variant font-label-sm">VARCHAR(40)</span>
+</div>
+<span class="text-tertiary font-label-sm">Permitted</span>
+</label>
+<label class="flex items-center justify-between py-0.5 bg-surface-container-low/50 px-1.5 rounded cursor-pointer opacity-70">
+<div class="flex items-center gap-2">
+<input class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface-variant line-through">email</span>
+<span class="text-error font-label-sm">PII DETECTED</span>
+</div>
+<span class="text-error font-label-sm">Masked &amp; Hidden</span>
+</label>
+<label class="flex items-center justify-between py-0.5 bg-surface-container-low/50 px-1.5 rounded cursor-pointer opacity-70">
+<div class="flex items-center gap-2">
+<input class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface-variant line-through">phone</span>
+<span class="text-error font-label-sm">PII DETECTED</span>
+</div>
+<span class="text-error font-label-sm">Masked &amp; Hidden</span>
+</label>
+</div>
+</div>
+<!-- Tree Item 2: invoice (Expanded) -->
+<div class="flex flex-col rounded bg-surface-container-low overflow-hidden">
+<div class="flex items-center justify-between p-space-sm bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">expand_more</span>
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary accent-primary cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-secondary">table_chart</span>
+<span class="font-code-md text-code-md text-on-surface font-medium">invoice</span>
+<span class="text-outline-variant font-code-sm text-code-sm">(public)</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-tertiary font-label-sm text-label-sm">All 4 Permitted</span>
+</div>
+<!-- Child Columns -->
+<div class="flex flex-col pl-9 pr-space-md py-2 gap-1.5 bg-surface-container-lowest/80 font-code-sm text-code-sm">
+<label class="flex items-center justify-between py-0.5 hover:bg-surface-container-low px-1.5 rounded cursor-pointer">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface">invoice_id</span>
+<span class="text-outline-variant font-label-sm">INT PK</span>
+</div>
+<span class="text-tertiary font-label-sm">Permitted</span>
+</label>
+<label class="flex items-center justify-between py-0.5 hover:bg-surface-container-low px-1.5 rounded cursor-pointer">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface">customer_id</span>
+<span class="text-outline-variant font-label-sm">INT FK -&gt; customer</span>
+</div>
+<span class="text-tertiary font-label-sm">Permitted</span>
+</label>
+<label class="flex items-center justify-between py-0.5 hover:bg-surface-container-low px-1.5 rounded cursor-pointer">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface">invoice_date</span>
+<span class="text-outline-variant font-label-sm">TIMESTAMP</span>
+</div>
+<span class="text-tertiary font-label-sm">Permitted</span>
+</label>
+<label class="flex items-center justify-between py-0.5 hover:bg-surface-container-low px-1.5 rounded cursor-pointer">
+<div class="flex items-center gap-2">
+<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox"/>
+<span class="text-on-surface">total</span>
+<span class="text-outline-variant font-label-sm">NUMERIC(10,2)</span>
+</div>
+<span class="text-tertiary font-label-sm">Permitted</span>
+</label>
+</div>
+</div>
+<!-- Tree Item 3: invoice_line (Collapsed) -->
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary accent-primary cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-secondary">table_chart</span>
+<span class="font-code-md text-code-md text-on-surface font-medium">invoice_line</span>
+<span class="text-outline-variant font-code-sm text-code-sm">(public)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-outline">track_id, unit_price, quantity</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-low text-tertiary font-label-sm text-label-sm">Permitted</span>
+</div>
+</div>
+<!-- Tree Item 4: track (Collapsed) -->
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary accent-primary cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-secondary">table_chart</span>
+<span class="font-code-md text-code-md text-on-surface font-medium">track</span>
+<span class="text-outline-variant font-code-sm text-code-sm">(public)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-outline">track_id, name, genre_id...</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-low text-tertiary font-label-sm text-label-sm">Permitted</span>
+</div>
+</div>
+<!-- Tree Item 5: genre (Collapsed) -->
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary accent-primary cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-secondary">table_chart</span>
+<span class="font-code-md text-code-md text-on-surface font-medium">genre</span>
+<span class="text-outline-variant font-code-sm text-code-sm">(public)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-code-sm text-code-sm text-outline">genre_id, name</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-low text-tertiary font-label-sm text-label-sm">Permitted</span>
+</div>
+</div>
+<!-- Tree Item 6: employee (Unchecked / Restricted) -->
+<div class="flex items-center justify-between p-space-sm rounded bg-surface-container/60 hover:bg-surface-container transition-colors cursor-pointer opacity-75">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<input class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary accent-primary cursor-pointer" type="checkbox"/>
+<span class="material-symbols-outlined text-[16px] text-error">lock</span>
+<span class="font-code-md text-code-md text-on-surface-variant font-medium">employee</span>
+<span class="text-outline-variant font-code-sm text-code-sm">(public)</span>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-error-container/30 text-error font-label-sm text-label-sm">Restricted HR Data</span>
+</div>
+</div>
+</div>
+<!-- RIGHT 5 COLS: Security & Verification Sandbox -->
+<div class="lg:col-span-5 flex flex-col justify-between p-space-md gap-space-md bg-surface-container">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">security_update_good</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Deterministic AST Role Guard</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm">HARDWARE SECURED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            All AI agent queries generate an abstract syntax tree (AST) audited by the coordinator mesh before forwarding to the database socket.
+          </p>
+<!-- Guard Telemetry Checklist -->
+<div class="flex flex-col gap-2 mt-2">
+<div class="p-space-sm rounded bg-surface-container-low flex items-start gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[18px] mt-0.5">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Read-Only Privilege Enforced</span>
+<span class="font-code-sm text-code-sm text-outline">Database user limited to <code class="text-secondary font-code-sm">GRANT SELECT ONLY</code>. Mutation statements (INSERT/UPDATE/DROP) automatically aborted.</span>
+</div>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low flex items-start gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[18px] mt-0.5">check_circle</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Transaction Abort Sandbox</span>
+<span class="font-code-sm text-code-sm text-outline">Queries execute within ephemeral read-only transactions with forced automatic rollback.</span>
+</div>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">speed</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Row &amp; Time Budget Sandbox</span>
+<span class="font-code-sm text-code-sm text-outline">Max rows per agent plan: <strong class="text-on-surface">1,000</strong>. Strict socket timeout: <strong class="text-on-surface">2.5s</strong>.</span>
+</div>
+</div>
+</div>
+<!-- Micro Visual Chart: Query Plan Quorum Assurance -->
+<div class="p-space-sm rounded bg-surface-container-low flex flex-col gap-2 mt-1">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-outline-variant uppercase tracking-wider">Agent Consensus Confidence</span>
+<span class="text-tertiary font-code-sm">99.8%</span>
+</div>
+<!-- Custom Mini Bar Gauge -->
+<div class="w-full h-2 rounded bg-surface-container-lowest overflow-hidden flex">
+<div class="bg-tertiary h-full" style="width: 88%"></div>
+<div class="bg-secondary h-full" style="width: 11.8%"></div>
+<div class="bg-error h-full" style="width: 0.2%"></div>
+</div>
+<div class="flex items-center justify-between font-code-sm text-code-sm text-outline pt-0.5">
+<span>AST Optimizer: Pass</span>
+<span>Vector Cache: Hit</span>
+<span>JIT Cost: 0.04</span>
+</div>
+</div>
+</div>
+<!-- Right Bottom Action Group -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-md border-t border-surface-container-high">
+<button class="w-full sm:w-auto px-space-md py-2 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Test &amp; Verify Read-Only</span>
+</button>
+<button class="w-full sm:w-auto px-space-md py-2 rounded bg-error-container/20 hover:bg-error-container/30 text-error font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer" title="Purge database credentials and semantic index">
+<span class="material-symbols-outlined text-[16px]">delete_forever</span>
+<span>Purge Memory</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ADD DATABASE CONNECTION MODAL (Interactive with Vanilla JS) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-surface-container-lowest/80 backdrop-blur-md hidden transition-opacity" id="modal-add-db">
+<div class="relative w-full max-w-2xl max-h-[942px] flex flex-col rounded bg-surface-container shadow-[0_20px_50px_rgba(0,0,0,0.8)] overflow-hidden">
+<!-- Top Modal Header -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-high">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">add_link</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Connect BYO Database</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-tertiary font-label-sm text-label-sm">Zero-Trust Onboarding</span>
+</div>
+<span class="font-body-sm text-body-sm text-outline-variant">Target endpoints are accessed through outbound encrypted tunnels</span>
+</div>
+</div>
+<button class="w-8 h-8 rounded bg-surface-container hover:bg-surface-bright text-outline hover:text-on-surface flex items-center justify-center transition-colors cursor-pointer" id="btn-close-modal">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Modal Body Content (Scrollable) -->
+<div class="flex flex-col p-space-md gap-space-md overflow-y-auto">
+<!-- Engine Selector -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Select Engine Protocol</label>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+<button class="p-2.5 rounded bg-surface-container-highest text-left flex items-center gap-2 shadow-[0_0_12px_rgba(192,193,255,0.2)]" type="button">
+<span class="material-symbols-outlined text-secondary text-[20px]">database</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">PostgreSQL</span>
+<span class="font-code-sm text-code-sm text-secondary">v12 - v16</span>
+</div>
+</button>
+<button class="p-2.5 rounded bg-surface-container-low hover:bg-surface-container-highest text-left flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">dns</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">MySQL</span>
+<span class="font-code-sm text-code-sm text-outline-variant">v8.0+</span>
+</div>
+</button>
+<button class="p-2.5 rounded bg-surface-container-low hover:bg-surface-container-highest text-left flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">deployed_code</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">MongoDB</span>
+<span class="font-code-sm text-code-sm text-outline-variant">Atlas / v6+</span>
+</div>
+</button>
+<button class="p-2.5 rounded bg-surface-container-low hover:bg-surface-container-highest text-left flex items-center gap-2 transition-colors" type="button">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">folder</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">SQLite</span>
+<span class="font-code-sm text-code-sm text-outline-variant">v3.x File</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Connection Details Form -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1 sm:col-span-2">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Display Label / Environment</label>
+<input class="bg-surface-container-lowest text-on-surface font-code-sm text-code-sm rounded px-3 py-2 focus:outline-none focus:bg-surface-container-high transition-colors" type="text" value="Analytics Postgres Read-Replica"/>
+</div>
+<div class="flex flex-col gap-1 sm:col-span-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Host / Endpoint</label>
+<input class="bg-surface-container-lowest text-on-surface font-code-sm text-code-sm rounded px-3 py-2 focus:outline-none focus:bg-surface-container-high transition-colors" type="text" value="postgres.internal.company.com"/>
+</div>
+<div class="flex flex-col gap-1 sm:col-span-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Port</label>
+<input class="bg-surface-container-lowest text-on-surface font-code-sm text-code-sm rounded px-3 py-2 focus:outline-none focus:bg-surface-container-high transition-colors" type="text" value="5432"/>
+</div>
+<div class="flex flex-col gap-1 sm:col-span-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Database Name</label>
+<input class="bg-surface-container-lowest text-on-surface font-code-sm text-code-sm rounded px-3 py-2 focus:outline-none focus:bg-surface-container-high transition-colors" type="text" value="analytics_db"/>
+</div>
+<div class="flex flex-col gap-1 sm:col-span-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Username</label>
+<input class="bg-surface-container-lowest text-on-surface font-code-sm text-code-sm rounded px-3 py-2 focus:outline-none focus:bg-surface-container-high transition-colors" type="text" value="agent_readonly_user"/>
+</div>
+<div class="flex flex-col gap-1 sm:col-span-2">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Vault Password</label>
+<span class="text-tertiary font-label-sm text-label-sm">Fernet-256 Vault Encrypted</span>
+</div>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest text-on-surface font-code-sm text-code-sm rounded px-3 py-2 pr-10 focus:outline-none focus:bg-surface-container-high transition-colors" type="password" value="secret_vault_agent_token_hash"/>
+<button class="absolute right-2 text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Security & IP Allowlist Info Bar -->
+<div class="p-space-sm rounded bg-surface-container-low flex flex-col gap-1.5 font-label-sm text-label-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[16px]">lock</span>
+<span class="text-on-surface">Require TLS 1.3 with CA Validation</span>
+</div>
+<input checked="" class="w-4 h-4 rounded accent-primary cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex items-center gap-2 text-outline pt-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">alt_route</span>
+<span>Static Agent Proxy Egress IPs:</span>
+<code class="text-secondary font-code-sm">34.120.44.12, 34.120.44.13</code>
+</div>
+</div>
+<!-- Read-Only SQL Provisioning Snippet -->
+<div class="flex flex-col rounded bg-surface-container-lowest overflow-hidden">
+<div class="flex items-center justify-between px-3 py-1.5 bg-surface-container-high">
+<div class="flex items-center gap-1.5 font-code-sm text-code-sm text-outline">
+<span class="material-symbols-outlined text-[14px] text-primary">terminal</span>
+<span>PostgreSQL READ-ONLY ROLE SQL Snippet (Run on target DB)</span>
+</div>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-bright text-secondary font-label-sm text-label-sm flex items-center gap-1 transition-colors" id="btn-copy-snippet">
+<span class="material-symbols-outlined text-[14px]">content_copy</span>
+<span>Copy Snippet</span>
+</button>
+</div>
+<pre class="p-3 font-code-sm text-code-sm text-on-surface-variant overflow-x-auto leading-relaxed selection:bg-primary-container"><span class="text-outline">-- Create dedicated read-only agent role</span>
+<span class="text-primary">CREATE ROLE</span> obsidian_agent <span class="text-primary">WITH LOGIN PASSWORD</span> <span class="text-tertiary">'strong_password'</span>;
+<span class="text-primary">GRANT CONNECT ON DATABASE</span> analytics_db <span class="text-primary">TO</span> obsidian_agent;
+<span class="text-primary">GRANT USAGE ON SCHEMA</span> public <span class="text-primary">TO</span> obsidian_agent;
+<span class="text-primary">GRANT SELECT ON ALL TABLES IN SCHEMA</span> public <span class="text-primary">TO</span> obsidian_agent;
+<span class="text-primary">ALTER DEFAULT PRIVILEGES IN SCHEMA</span> public <span class="text-primary">GRANT SELECT ON TABLES TO</span> obsidian_agent;
+<span class="text-outline">-- Revoke all write/DDL privileges</span>
+<span class="text-error">REVOKE CREATE, DROP, ALTER, TRUNCATE, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA</span> public <span class="text-primary">FROM</span> obsidian_agent;</pre>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-between p-space-md bg-surface-container-high">
+<button class="px-space-md py-1.5 rounded bg-surface-container hover:bg-surface-bright text-outline-variant font-label-md text-label-md transition-colors cursor-pointer" id="btn-cancel-modal">
+          Cancel
+        </button>
+<button class="flex items-center gap-1.5 px-space-md py-1.5 rounded bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shadow-[0_0_12px_rgba(128,131,255,0.35)] cursor-pointer" id="btn-verify-modal">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Verify Connection &amp; Discover Schema</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initBYODBInteractions() {
+    const modal = document.getElementById('modal-add-db');
+    const btnOpen = document.getElementById('btn-open-modal');
+    const btnClose = document.getElementById('btn-close-modal');
+    const btnCancel = document.getElementById('btn-cancel-modal');
+    const btnVerify = document.getElementById('btn-verify-modal');
+    const btnCopy = document.getElementById('btn-copy-snippet');
+
+    if (btnOpen && modal) {
+      btnOpen.addEventListener('click', () => {
+        modal.classList.remove('hidden');
+      });
+    }
+
+    const closeModal = () => {
+      if (modal) modal.classList.add('hidden');
+    };
+
+    if (btnClose) btnClose.addEventListener('click', closeModal);
+    if (btnCancel) btnCancel.addEventListener('click', closeModal);
+
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    if (btnVerify) {
+      btnVerify.addEventListener('click', () => {
+        btnVerify.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Verifying TLS &amp; Roles...</span>';
+        setTimeout(() => {
+          btnVerify.innerHTML = '<span class="material-symbols-outlined text-[18px]">done</span><span>Connected &amp; Verified!</span>';
+          setTimeout(() => {
+            closeModal();
+            btnVerify.innerHTML = '<span class="material-symbols-outlined text-[18px]">verified_user</span><span>Verify Connection &amp; Discover Schema</span>';
+          }, 800);
+        }, 1200);
+      });
+    }
+
+    if (btnCopy) {
+      btnCopy.addEventListener('click', () => {
+        btnCopy.innerHTML = '<span class="material-symbols-outlined text-[14px]">done</span><span>Copied!</span>';
+        setTimeout(() => {
+          btnCopy.innerHTML = '<span class="material-symbols-outlined text-[14px]">content_copy</span><span>Copy Snippet</span>';
+        }, 1500);
+      });
+    }
+  })();
+</script></main></div></body></html>

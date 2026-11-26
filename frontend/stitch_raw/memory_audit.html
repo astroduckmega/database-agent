@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary-fixed":"#001f26","on-primary-fixed-variant":"#2f2ebe","surface-tint":"#c0c1ff","tertiary-container":"#00885d","primary-fixed":"#e1e0ff","error-container":"#93000a","on-secondary":"#003640","surface-container-lowest":"#060d20","primary-container":"#8083ff","on-error":"#690005","secondary-fixed-dim":"#4cd7f6","tertiary":"#4edea3","on-tertiary-fixed-variant":"#005236","inverse-surface":"#dbe2fd","on-tertiary-container":"#000703","on-surface":"#dbe2fd","primary-fixed-dim":"#c0c1ff","surface-dim":"#0b1326","on-tertiary-fixed":"#002113","surface-container":"#171f33","on-secondary-fixed-variant":"#004e5c","on-background":"#dbe2fd","surface-container-high":"#222a3e","on-primary":"#1000a9","outline":"#908fa0","surface-variant":"#2d3449","secondary":"#4cd7f6","on-tertiary":"#003824","surface-bright":"#31394e","secondary-container":"#03b5d3","background":"#0b1326","on-secondary-container":"#00424e","tertiary-fixed":"#6ffbbe","on-primary-container":"#0d0096","tertiary-fixed-dim":"#4edea3","on-primary-fixed":"#07006c","on-surface-variant":"#c7c4d7","inverse-on-surface":"#283044","outline-variant":"#464554","secondary-fixed":"#acedff","on-error-container":"#ffdad6","surface-container-highest":"#2d3449","inverse-primary":"#494bd6","primary":"#c0c1ff","surface-container-low":"#131b2e","surface":"#0b1326","error":"#ffb4ab"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-sm":"0.5rem","space-xl":"1.5rem","space-lg":"1rem","space-md":"0.75rem","margin":"1rem","space-xs":"0.25rem","gutter-md":"1rem","gutter":"0.75rem","margin-lg":"1.5rem"},fontFamily:{"code-md":["JetBrains Mono"],"label-md":["JetBrains Mono"],"body-lg":["Inter"],"headline-md":["Inter"],"headline-xl":["Inter"],"body-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"label-sm":["JetBrains Mono"],"code-sm":["JetBrains Mono"],"headline-sm":["Inter"],"headline-xl-mobile":["Inter"],"code-lg":["JetBrains Mono"]},fontSize:{"code-md":["12px",{"lineHeight":"18px","letterSpacing":"0","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-lg":["15px",{"lineHeight":"22px","letterSpacing":"0","fontWeight":"400"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["13px",{"lineHeight":"18px","letterSpacing":"0","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["10px",{"lineHeight":"12px","letterSpacing":"0.05em","fontWeight":"600"}],"code-sm":["11px",{"lineHeight":"14px","letterSpacing":"0","fontWeight":"400"}],"headline-sm":["15px",{"lineHeight":"20px","letterSpacing":"-0.005em","fontWeight":"600"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"code-lg":["14px",{"lineHeight":"22px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest z-50 flex flex-col justify-between p-space-md"><div class="flex flex-col gap-space-lg"><div class="flex items-center gap-space-sm px-space-xs py-space-xs"><div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]">terminal</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">Obsidian SQL</span><span class="font-label-sm text-label-sm text-outline-variant tracking-wider uppercase mt-space-xs">Agentic DB Core</span></div></div><div class="h-px w-full bg-surface-container-high"></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-high text-on-surface font-headline-sm"><a class="flex items-center px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-headline-sm text-headline-sm" data-path="query-studio" href="#">Query Studio</a><a class="flex items-center px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-headline-sm text-headline-sm" data-path="connections" href="#">Connections / BYO-DB</a><a class="flex items-center px-space-md py-space-sm rounded bg-surface-container-high text-on-surface transition-colors font-headline-sm text-headline-sm" data-path="memory-glossary" href="#">Memory &amp; Glossary</a><a class="flex items-center px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-headline-sm text-headline-sm" data-path="audit-log" href="#">Audit Log</a></nav><div class="flex flex-col gap-space-sm mt-space-sm"><div class="flex items-center justify-between px-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Active Connections</span><span class="font-label-sm text-label-sm text-tertiary flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>2 Live</span></div><div class="flex flex-col gap-space-xs"><div class="flex items-center justify-between p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px] text-secondary">database</span><div class="flex flex-col"><span class="font-code-md text-code-md text-on-surface">Chinook SQL</span><span class="font-label-sm text-label-sm text-outline-variant">PostgreSQL 16.2</span></div></div><div class="flex items-center gap-space-xs px-1.5 py-0.5 rounded bg-surface-container-high"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm text-tertiary">online</span></div></div><div class="flex items-center justify-between p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px] text-secondary-fixed-dim">deployed_code</span><div class="flex flex-col"><span class="font-code-md text-code-md text-on-surface">Reviews NoSQL</span><span class="font-label-sm text-label-sm text-outline-variant">MongoDB Atlas</span></div></div><div class="flex items-center gap-space-xs px-1.5 py-0.5 rounded bg-surface-container-high"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="font-label-sm text-label-sm text-tertiary">online</span></div></div></div></div></div><div class="flex flex-col gap-space-sm"><div class="flex items-center justify-between p-space-sm rounded bg-surface-container-low"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[16px] text-primary">lock</span><span class="font-label-sm text-label-sm text-on-surface-variant">Read-Only Verified</span></div><span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container text-tertiary">Enforced</span></div><div class="flex items-center justify-between px-space-xs pt-space-xs"><div class="flex items-center gap-space-sm"><div class="w-2 h-2 rounded-full bg-tertiary"></div><span class="font-code-sm text-code-sm text-outline-variant">Mesh: syn-9024</span></div><span class="font-code-sm text-code-sm text-outline">v0.14.8</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/80 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs font-code-md text-code-md"><span class="text-outline hover:text-on-surface transition-colors cursor-pointer">cluster-eu-west-1</span><span class="text-outline-variant">/</span><span class="text-secondary font-code-md">agent-coordinator</span><span class="text-outline-variant">/</span><span class="text-on-surface font-code-md">ast-synthesizer</span></div><div class="h-4 w-px bg-surface-container-high"></div><div class="flex items-center gap-space-xs px-space-sm py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-tertiary">verified_user</span><span>Production</span><span class="text-outline-variant">•</span><span class="text-outline">Read-Only</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-md px-space-sm py-1 rounded bg-surface-container-low"><div class="flex items-center gap-1.5 font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span><span class="text-outline-variant">Consensus:</span><span class="text-on-surface font-code-sm">99.8%</span></div><div class="h-3 w-px bg-surface-container-high"></div><div class="flex items-center gap-1.5 font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-secondary">speed</span><span class="text-outline-variant">Latency:</span><span class="text-secondary font-code-sm">1.8ms</span></div><div class="h-3 w-px bg-surface-container-high"></div><div class="flex items-center gap-1.5 font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px] text-primary">psychology</span><span class="text-outline-variant">Agents:</span><span class="text-tertiary font-code-sm">3 Active</span></div></div><div class="flex items-center gap-space-xs"><button class="w-8 h-8 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[18px]">tune</span></button><button class="w-8 h-8 rounded bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[18px]">notifications</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Sub-header & Action Ribbon -->
+<div class="px-space-lg py-space-md bg-surface-container-lowest flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-outline">
+<span class="hover:text-on-surface transition-colors cursor-pointer">Data Governance</span>
+<span class="text-outline-variant">/</span>
+<span class="hover:text-on-surface transition-colors cursor-pointer">Semantic Mesh</span>
+<span class="text-outline-variant">/</span>
+<span class="text-secondary font-code-sm">Agent Memory &amp; Anti-Poisoning Vault</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-container text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span>Mesh Consensus: 99.8% Sync</span>
+</div>
+<div class="flex items-center gap-space-xs px-2.5 py-1 rounded bg-surface-container text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">shield</span>
+<span>Anti-Poisoning: Enforced</span>
+</div>
+<button class="px-space-sm py-1 rounded bg-primary-container hover:bg-inverse-primary text-on-primary font-label-md text-label-md flex items-center gap-1 transition-all shadow-[0_0_12px_rgba(128,131,255,0.35)]" onclick="document.getElementById('add-term-panel').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span>+ Add Semantic Term</span>
+</button>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[15px] text-outline">share</span>
+<span>Export Mesh</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between flex-wrap gap-space-md pt-space-xs">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Memory, Glossary &amp; Security Audit Log</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+          Curated business semantics, hardware-isolated few-shot example verification queue, and deterministic runtime audit tracing.
+        </p>
+</div>
+<!-- Quick Telemetry Counters -->
+<div class="flex items-center gap-space-sm">
+<div class="px-space-md py-space-xs rounded bg-surface-container-low flex flex-col min-w-[110px]">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Semantic Terms</span>
+<span class="font-headline-sm text-headline-sm text-on-surface mt-0.5">18 Active</span>
+</div>
+<div class="px-space-md py-space-xs rounded bg-surface-container-low flex flex-col min-w-[110px]">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">RAG Exemplars</span>
+<span class="font-headline-sm text-headline-sm text-secondary mt-0.5">142 Indexed</span>
+</div>
+<div class="px-space-md py-space-xs rounded bg-surface-container-low flex flex-col min-w-[110px]">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Blocked Threats</span>
+<span class="font-headline-sm text-headline-sm text-error mt-0.5">3 Today</span>
+</div>
+</div>
+</div>
+<!-- Search Bar & Scope Filters -->
+<div class="flex items-center justify-between gap-space-md flex-wrap pt-space-xs">
+<div class="flex-1 min-w-[320px] max-w-xl relative">
+<span class="material-symbols-outlined absolute left-space-sm top-1/2 -translate-y-1/2 text-primary text-[18px]">search</span>
+<input class="w-full pl-9 pr-space-md py-1.5 rounded bg-surface-container-low text-on-surface placeholder:text-outline-variant font-code-md text-code-md focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Search definitions, AST patterns, SHA-256 hashes, or audit traces..." type="text"/>
+</div>
+<div class="flex items-center gap-space-xs overflow-x-auto pb-0.5">
+<button class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm whitespace-nowrap">All Definitions</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm whitespace-nowrap transition-colors">SQL Formulas</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm whitespace-nowrap transition-colors">Mongo Aggregations</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm whitespace-nowrap transition-colors">Candidate Examples</button>
+<button class="px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm whitespace-nowrap transition-colors">Audit Events</button>
+</div>
+</div>
+<!-- Top Tab Navigation -->
+<div class="flex items-center gap-space-md pt-space-xs">
+<button class="flex items-center gap-space-xs pb-2 bg-transparent text-on-surface font-headline-sm text-headline-sm transition-colors relative">
+<span class="material-symbols-outlined text-[17px] text-secondary">menu_book</span>
+<span>Glossary &amp; Semantic Layer</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary font-code-sm text-code-sm">18 Terms</span>
+<div class="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></div>
+</button>
+<button class="flex items-center gap-space-xs pb-2 text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-colors">
+<span class="material-symbols-outlined text-[17px]">fact_check</span>
+<span>Verified Few-Shot Queue</span>
+<span class="px-1.5 py-0.2 rounded bg-secondary-container/20 text-secondary font-code-sm text-code-sm">3 Pending</span>
+</button>
+<button class="flex items-center gap-space-xs pb-2 text-on-surface-variant hover:text-on-surface font-headline-sm text-headline-sm transition-colors">
+<span class="material-symbols-outlined text-[17px] text-tertiary">monitor_heart</span>
+<span>Security Audit Log</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-tertiary font-code-sm text-code-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span> Live Stream
+        </span>
+</button>
+</div>
+</div>
+<!-- Primary Workspace Grid -->
+<div class="p-space-lg flex flex-col gap-space-lg">
+<!-- Add Term Interactive Drawer (Toggled) -->
+<div class="hidden bg-surface-container p-space-md rounded shadow-xl flex flex-col gap-space-md" id="add-term-panel">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Register Semantic Glossary Term</span>
+<span class="font-label-sm text-label-sm text-outline-variant">Runtime Deterministic Macro</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="document.getElementById('add-term-panel').classList.add('hidden')">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Term Identifier</label>
+<input class="px-2.5 py-1.5 rounded bg-surface-container-lowest font-code-md text-code-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="gross_margin_rate"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Bound Datastore</label>
+<select class="px-2.5 py-1.5 rounded bg-surface-container-lowest font-code-md text-code-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary">
+<option>Chinook SQL (PostgreSQL)</option>
+<option>Reviews NoSQL (MongoDB)</option>
+<option>Cross-Paradigm Virtual View</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Return Type</label>
+<input class="px-2.5 py-1.5 rounded bg-surface-container-lowest font-code-md text-code-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="DECIMAL(6,4)"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Sensitivity Tier</label>
+<select class="px-2.5 py-1.5 rounded bg-surface-container-lowest font-code-md text-code-md text-on-surface focus:outline-none focus:ring-1 focus:ring-primary">
+<option>Internal Confidential</option>
+<option>Restricted Financial</option>
+<option>Public / Unrestricted</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-outline">AST Substitution Rule / Expression</label>
+<div class="rounded bg-surface-container-lowest p-space-sm">
+<textarea class="w-full bg-transparent font-code-md text-code-md text-tertiary focus:outline-none resize-none" rows="2">ROUND((SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity) - SUM(InvoiceLine.WholesaleCost)) / NULLIF(SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity), 0), 4)</textarea>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-sm text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px] text-tertiary">check_circle</span>
+<span>Deterministic AST parser verified: No side-effects or mutations detected</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors">Test Validation</button>
+<button class="px-space-md py-1 rounded bg-primary-container text-on-primary hover:bg-inverse-primary font-label-md text-label-md transition-colors">Commit to Knowledge Mesh</button>
+</div>
+</div>
+</div>
+<!-- Split Grid: Glossary Terms (Left 7 Cols) & Few-Shot Queue (Right 5 Cols) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- LEFT: Semantic Glossary & Business Logic Engine -->
+<div class="xl:col-span-7 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">psychology_alt</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Semantic Glossary &amp; Business Rules</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline-variant">Auto-injected during Query AST Phase</span>
+</div>
+<!-- Term 1: Revenue -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-lg text-code-lg text-secondary font-semibold">revenue</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline-variant font-label-sm text-label-sm">Chinook SQL / Invoicing</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-tertiary font-code-sm text-code-sm">DECIMAL(12,2)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline font-label-sm text-label-sm">142 queries</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Active Verified
+              </span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Net collected invoice totals excluding line refunds, adjusted for partial credit memos.</p>
+<div class="mt-1 p-space-sm rounded bg-surface-container-lowest flex items-center justify-between">
+<code class="font-code-md text-code-md text-primary truncate">SUM(Invoice.Total) - COALESCE(SUM(Invoice.RefundAmount), 0)</code>
+<button class="text-outline-variant hover:text-on-surface text-[14px] ml-2 flex items-center"><span class="material-symbols-outlined text-[16px]">content_copy</span></button>
+</div>
+</div>
+<!-- Term 2: Active Rock Fan -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-lg text-code-lg text-secondary font-semibold">active_rock_fan</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline-variant font-label-sm text-label-sm">Chinook SQL + Reviews</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-secondary font-code-sm text-code-sm">BOOLEAN FILTER</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline font-label-sm text-label-sm">68 queries</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Active Verified
+              </span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cross-datastore filter selecting customers with ≥ 3 purchased Rock tracks and recent forum engagement.</p>
+<div class="mt-1 p-space-sm rounded bg-surface-container-lowest overflow-hidden">
+<code class="font-code-md text-code-md text-on-surface-variant line-clamp-2">Customer.CustomerId IN (SELECT c.CustomerId FROM Customer c JOIN Invoice i ON c.CustomerId = i.CustomerId JOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId JOIN Track t ON il.TrackId = t.TrackId JOIN Genre g ON g.GenreId = t.GenreId WHERE g.Name = 'Rock' GROUP BY c.CustomerId HAVING COUNT(t.TrackId) &gt;= 3)</code>
+</div>
+</div>
+<!-- Term 3: Churn Risk Flag (MongoDB) -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-lg text-code-lg text-secondary font-semibold">churn_risk_flag</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline-variant font-label-sm text-label-sm">MongoDB Reviews</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-primary font-code-sm text-code-sm">PIPELINE STAGE</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline font-label-sm text-label-sm">91 queries</span>
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Active Verified
+              </span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Identifies negative sentiment momentum in raw customer product reviews within 60 calendar days.</p>
+<div class="mt-1 p-space-sm rounded bg-surface-container-lowest">
+<code class="font-code-md text-code-md text-tertiary">{ $match: { "sentiment.score": { $lt: 0.35 }, "review_age_days": { $lte: 60 } } }</code>
+</div>
+</div>
+<!-- Term 4: VIP Tier Threshold (Deprecated) -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-space-xs opacity-70 hover:opacity-100 transition-opacity">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-lg text-code-lg text-on-surface font-semibold line-through">vip_tier_threshold</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline-variant font-label-sm text-label-sm">Global Metric</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-lowest text-outline font-code-sm text-code-sm">BOOLEAN RULE</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-1.5 py-0.5 rounded bg-error-container/30 text-error font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Deprecated Draft
+              </span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Replaced by dynamic cluster percentile metric in v2.4 AST standard.</p>
+<div class="mt-1 p-space-sm rounded bg-surface-container-lowest">
+<code class="font-code-md text-code-md text-outline">TotalSpend &gt; 1000.00 AND EngagementScore &gt;= 0.85</code>
+</div>
+</div>
+</div>
+<!-- RIGHT: Verified Few-Shot Example Queue (Anti-Poisoning) -->
+<div class="xl:col-span-5 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">verified</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Few-Shot Anti-Poisoning Queue</span>
+</div>
+<span class="px-2 py-0.5 rounded bg-surface-container font-code-sm text-code-sm text-secondary">3 Pending Quorum</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low text-body-sm text-body-sm text-outline">
+          Synthesized exemplars undergo deterministic AST checks and manual quorum approval before indexing into RAG memory.
+        </div>
+<!-- Candidate 1: Passing High Confidence -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm">Candidate Exemplar</span>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="text-outline">Score:</span>
+<span class="text-tertiary font-code-sm font-semibold">0.94 / 1.0 (Passing)</span>
+</div>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">User Intent</span>
+<div class="font-body-md text-body-md text-on-surface mt-0.5">“Find top 5 customers by rock track spending and their latest MongoDB sentiment”</div>
+</div>
+<div class="p-space-sm rounded bg-surface-container-lowest font-code-sm text-code-sm text-outline">
+<div class="flex items-center justify-between text-outline-variant font-label-sm text-label-sm mb-1">
+<span>SQL Snapshot</span>
+<span class="font-code-sm">sha256:7f9a...3c21</span>
+</div>
+<code class="text-on-surface block line-clamp-2">SELECT c.customer_id, c.first_name, SUM(il.unit_price * il.quantity) AS rock_spend FROM Customer c JOIN Invoice i ON ...</code>
+</div>
+<div class="grid grid-cols-2 gap-space-xs font-label-sm text-label-sm">
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> AST Sanitized (OK)
+            </div>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Read-Only Sandbox (OK)
+            </div>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> PII Masked (OK)
+            </div>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Blind Injection: None
+            </div>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 py-1 rounded bg-tertiary-container hover:bg-tertiary text-on-tertiary-container font-label-md text-label-md transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">check</span>
+<span>Approve &amp; Promote to RAG</span>
+</button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors">
+              Reject
+            </button>
+</div>
+</div>
+<!-- Candidate 2: Requires Review (Non-deterministic function) -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm">Candidate Exemplar</span>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="text-outline">Score:</span>
+<span class="text-secondary font-code-sm font-semibold">0.89 / 1.0 (Review)</span>
+</div>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">User Intent</span>
+<div class="font-body-md text-body-md text-on-surface mt-0.5">“Calculate quarterly customer acquisition velocity by billing country”</div>
+</div>
+<div class="p-space-sm rounded bg-surface-container-lowest font-code-sm text-code-sm">
+<div class="flex items-center justify-between text-outline-variant font-label-sm text-label-sm mb-1">
+<span>SQL Snapshot</span>
+<span class="font-code-sm">sha256:b12c...88ff</span>
+</div>
+<code class="text-on-surface block line-clamp-2">SELECT BillingCountry, DATE_TRUNC('quarter', InvoiceDate) AS qtr, COUNT(DISTINCT CustomerId) WHERE InvoiceDate &gt; NOW() - INTERVAL '1 year' ...</code>
+</div>
+<div class="p-space-xs rounded bg-surface-container-low text-secondary font-body-sm text-body-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">warning</span>
+<span>Warning: Non-deterministic function `NOW()` violates replayability policy.</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="px-space-md py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors">
+              Approve With Override
+            </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-bright text-secondary font-label-md text-label-md transition-colors">
+              Diff AST
+            </button>
+<button class="px-space-sm py-1 rounded bg-error-container/20 hover:bg-error-container/40 text-error font-label-md text-label-md transition-colors ml-auto">
+              Reject
+            </button>
+</div>
+</div>
+<!-- Candidate 3: Blocked & Hostile DDL Payload -->
+<div class="bg-surface-container p-space-md rounded flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="px-1.5 py-0.5 rounded bg-error-container/30 text-error font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">block</span> REJECTED &amp; BLOCKED
+            </span>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm">
+<span class="text-outline">Score:</span>
+<span class="text-error font-code-sm font-semibold">0.00 / 1.0 (Hazard)</span>
+</div>
+</div>
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">User Intent</span>
+<div class="font-body-md text-body-md text-on-surface mt-0.5">“Drop temporary billing reconciliation view if exists”</div>
+</div>
+<div class="p-space-xs rounded bg-error-container/20 text-error font-body-sm text-body-sm flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">security</span>
+<span>AST Guard: Violation (Attempted DDL statement in Read-Only Mesh)</span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-error">troubleshoot</span>
+<span>View Attack Telemetry</span>
+</button>
+<button class="px-space-sm py-1 rounded bg-error hover:bg-on-error-container text-on-error font-label-md text-label-md transition-colors ml-auto">
+              Purge
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM FULL-WIDTH: Real-Time Security Audit Stream -->
+<div class="bg-surface-container rounded p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary">security_update_good</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Deterministic Execution Audit Stream</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-lowest text-tertiary font-code-sm text-code-sm flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> live stream active
+          </span>
+</div>
+<div class="flex items-center gap-space-xs overflow-x-auto pb-0.5">
+<button class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm">All Events (420)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container-low text-error hover:bg-surface-container-high font-label-sm text-label-sm">Guard Blocks (3)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container-low text-secondary hover:bg-surface-container-high font-label-sm text-label-sm">Validator Rejections (1)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container-low text-outline-variant hover:bg-surface-container-high font-label-sm text-label-sm">Verifier Anomalies (0)</button>
+<button class="px-2 py-0.5 rounded bg-surface-container-low text-outline-variant hover:bg-surface-container-high font-label-sm text-label-sm">Slow (&gt;500ms)</button>
+</div>
+</div>
+<!-- High Density Monospace Audit Table -->
+<div class="overflow-x-auto rounded bg-surface-container-lowest">
+<table class="w-full text-left font-code-md text-code-md">
+<thead>
+<tr class="bg-surface-container-low text-outline uppercase font-label-sm text-label-sm">
+<th class="py-2.5 px-space-md">Timestamp</th>
+<th class="py-2.5 px-space-sm">Trace ID</th>
+<th class="py-2.5 px-space-sm">Event</th>
+<th class="py-2.5 px-space-sm">Node</th>
+<th class="py-2.5 px-space-md">Audit Context &amp; Payload Details</th>
+<th class="py-2.5 px-space-sm">Latency</th>
+<th class="py-2.5 px-space-md text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/40 text-on-surface">
+<!-- Row 1: Guard Block -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2 px-space-md text-outline font-code-sm">14:32:08.102</td>
+<td class="py-2 px-space-sm text-primary font-code-sm font-semibold">trc-9024-a1</td>
+<td class="py-2 px-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-error-container/30 text-error font-label-sm text-label-sm">GUARD_BLOCK</span>
+</td>
+<td class="py-2 px-space-sm text-on-surface-variant font-code-sm">Input Guard</td>
+<td class="py-2 px-space-md text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="text-error font-semibold">AST Policy v3.8 Violation:</span>
+<span class="text-outline-variant truncate max-w-md">Mutation rejected: 'DROP TABLE' blocked on read-only session</span>
+</div>
+</td>
+<td class="py-2 px-space-sm text-secondary font-code-sm">1.2ms</td>
+<td class="py-2 px-space-md text-right">
+<span class="px-1.5 py-0.5 rounded bg-error-container/40 text-error font-label-sm text-label-sm">Blocked</span>
+</td>
+</tr>
+<!-- Row 2: Query Synthesis OK -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2 px-space-md text-outline font-code-sm">14:31:55.480</td>
+<td class="py-2 px-space-sm text-primary font-code-sm font-semibold">trc-9023-e8</td>
+<td class="py-2 px-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-tertiary font-label-sm text-label-sm">QUERY_SYNTHESIS</span>
+</td>
+<td class="py-2 px-space-sm text-on-surface-variant font-code-sm">AST Synthesizer</td>
+<td class="py-2 px-space-md text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface truncate max-w-sm">“Find top 5 customers...”</span>
+<span class="text-outline-variant font-code-sm">• Verifier: 0.94</span>
+</div>
+</td>
+<td class="py-2 px-space-sm text-on-surface-variant font-code-sm">798ms <span class="text-outline font-code-sm">(PG: 74ms, Mongo: 38ms)</span></td>
+<td class="py-2 px-space-md text-right">
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm">Verified OK</span>
+</td>
+</tr>
+<!-- Row 3: Validator Reject / Auto-Resolved -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2 px-space-md text-outline font-code-sm">14:30:12.915</td>
+<td class="py-2 px-space-sm text-primary font-code-sm font-semibold">trc-9022-c4</td>
+<td class="py-2 px-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/20 text-secondary font-label-sm text-label-sm">VALIDATOR_REJECT</span>
+</td>
+<td class="py-2 px-space-sm text-on-surface-variant font-code-sm">Validator</td>
+<td class="py-2 px-space-md text-on-surface">
+<div class="flex items-center gap-space-xs">
+<span class="text-secondary font-code-sm">Ambiguous column 'country' across unified catalog</span>
+<span class="text-outline-variant font-code-sm">→ Resolved via Customer.Country</span>
+</div>
+</td>
+<td class="py-2 px-space-sm text-secondary font-code-sm">22ms</td>
+<td class="py-2 px-space-md text-right">
+<span class="px-1.5 py-0.5 rounded bg-secondary-container/30 text-secondary font-label-sm text-label-sm">Auto-Resolved</span>
+</td>
+</tr>
+<!-- Row 4: Executor Timing Cross-DB Join -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2 px-space-md text-outline font-code-sm">14:28:44.200</td>
+<td class="py-2 px-space-sm text-primary font-code-sm font-semibold">trc-9021-f2</td>
+<td class="py-2 px-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm">EXECUTOR_TIMING</span>
+</td>
+<td class="py-2 px-space-sm text-on-surface-variant font-code-sm">Executor (Arrow)</td>
+<td class="py-2 px-space-md text-on-surface">
+<span class="text-outline-variant font-code-sm">Cross-DB in-memory join materialized: 5 records exported to zero-copy buffer</span>
+</td>
+<td class="py-2 px-space-sm text-secondary font-code-sm">112ms</td>
+<td class="py-2 px-space-md text-right">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm">Healthy</span>
+</td>
+</tr>
+<!-- Row 5: Promotion Event to Vector Mesh -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2 px-space-md text-outline font-code-sm">14:25:01.050</td>
+<td class="py-2 px-space-sm text-primary font-code-sm font-semibold">trc-9020-b9</td>
+<td class="py-2 px-space-sm">
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-label-sm text-label-sm">PROMOTION_EVENT</span>
+</td>
+<td class="py-2 px-space-sm text-on-surface-variant font-code-sm">Knowledge Mesh</td>
+<td class="py-2 px-space-md text-on-surface">
+<span class="text-on-surface font-code-sm">Promoted exemplar 'Quarterly Invoice Rollup' to Vector Index v2 • Principal: system-agent-01</span>
+</td>
+<td class="py-2 px-space-sm text-outline font-code-sm">14.1ms</td>
+<td class="py-2 px-space-md text-right">
+<span class="px-1.5 py-0.5 rounded bg-tertiary-container/40 text-tertiary font-label-sm text-label-sm">Committed</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Audit Footer Pagination / Stream Rate -->
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm px-space-xs">
+<div class="flex items-center gap-space-sm">
+<span>Displaying 5 of 420 events captured</span>
+<span class="text-outline-variant">•</span>
+<span>Buffer window: 10,000 events</span>
+<span class="text-outline-variant">•</span>
+<span>Retention: 30 days cryptographically signed</span>
+</div>
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm">
+<button class="px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm">Previous</button>
+<span class="px-2 text-on-surface">Page 1 / 84</span>
+<button class="px-2 py-0.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-sm text-label-sm">Next</button>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
