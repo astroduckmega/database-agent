@@ -2,20 +2,36 @@ const state = {
   connections: [],
   selectedConnectionIds: new Set(),
   lastResults: { columns: [], rows: [] },
+  lastQueries: [],
+  activeQueryTab: 0,
   activeAllowlistConnId: null,
+  auditLogs: [],
+  auditFilter: "all",
 };
 
-const PIPELINE_NODES = [
-  { id: "guard", label: "Input Guard" },
-  { id: "planner", label: "Planner" },
-  { id: "schema", label: "Schema RAG" },
-  { id: "sql_agent", label: "SQL/Mongo Gen" },
-  { id: "validator", label: "Validator" },
-  { id: "executor", label: "Executor" },
-  { id: "verifier", label: "Verifier" },
-  { id: "composer", label: "Composer" },
-  { id: "output_guard", label: "Output Guard" },
+const PIPELINE_STAGES = [
+  { id: "guard", label: "Input screened", nodes: ["guard"] },
+  { id: "planner", label: "Plan made", nodes: ["planner", "schema"] },
+  { id: "validator", label: "Query checked", nodes: ["sql_agent", "mongo_agent", "validator"] },
+  { id: "executor", label: "Query run", nodes: ["executor"] },
+  { id: "verifier", label: "Result verified", nodes: ["verifier"] },
+  { id: "composer", label: "Answer written", nodes: ["composer", "output_guard"] },
 ];
+
+const ENGINE_LABELS = {
+  postgres: "PostgreSQL",
+  mysql: "MySQL",
+  sqlite: "SQLite",
+  mongo: "MongoDB",
+};
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 async function api(path, options = {}) {
   const res = await fetch(path, {
@@ -30,7 +46,6 @@ async function api(path, options = {}) {
 }
 
 function switchView(viewName) {
-  document.getElementById("header-active-view").textContent = viewName;
   ["query-studio", "connections", "memory", "audit"].forEach((v) => {
     const el = document.getElementById(`view-${v}`);
     if (v === viewName) {
@@ -44,8 +59,8 @@ function switchView(viewName) {
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     const active = btn.dataset.view === viewName;
     btn.className = active
-      ? "nav-btn flex items-center gap-3 px-3 py-2 rounded text-left text-sm font-medium bg-surface-container-high text-on-surface"
-      : "nav-btn flex items-center gap-3 px-3 py-2 rounded text-left text-sm text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors";
+      ? "nav-btn h-full flex items-center text-[13px] font-semibold text-[#111827] border-b-2 border-[#111827]"
+      : "nav-btn h-full flex items-center text-[13px] font-medium text-[#6b7280] hover:text-[#111827] border-b-2 border-transparent";
   });
   if (viewName === "memory") loadMemory();
   if (viewName === "audit") loadAudit();
@@ -55,35 +70,42 @@ function renderPipelineTrace(trace = []) {
   const container = document.getElementById("pipeline-trace-bar");
   const byNode = {};
   trace.forEach((t) => {
-    const key = t.node === "mongo_agent" ? "sql_agent" : t.node;
-    byNode[key] = t;
+    byNode[t.node] = t;
   });
 
-  container.innerHTML = PIPELINE_NODES.map((n) => {
-    const item = byNode[n.id];
-    let border = "border-[#232f48]";
-    let dot = "bg-outline-variant";
-    let meta = "pending";
-    if (item) {
-      if (item.status === "ok") {
-        border = "border-tertiary/40";
-        dot = "bg-tertiary";
-      } else if (item.status === "blocked") {
-        border = "border-error/50";
-        dot = "bg-error";
-      } else {
-        border = "border-amber-400/50";
-        dot = "bg-amber-400";
-      }
-      meta = `${item.duration_ms}ms`;
+  container.innerHTML = PIPELINE_STAGES.map((stage, idx) => {
+    const items = stage.nodes.map((n) => byNode[n]).filter(Boolean);
+    const hasBlocked = items.some((i) => i.status === "blocked");
+    const hasWarn = items.some((i) => i.status !== "ok" && i.status !== "blocked");
+    const allOk = items.length > 0 && !hasBlocked && !hasWarn;
+
+    let iconHtml = `<span class="w-7 h-7 rounded-full bg-[#e5e7eb] text-[#6b7280] text-[11px] font-semibold flex items-center justify-center relative z-10">${idx + 1}</span>`;
+    let subText = "Waiting";
+    let subClass = "text-[#9ca3af]";
+
+    if (hasBlocked) {
+      iconHtml = `<span class="w-7 h-7 rounded-full bg-[#b91c1c] text-white text-xs font-bold flex items-center justify-center relative z-10">✕</span>`;
+      const blockedItem = items.find((i) => i.status === "blocked");
+      subText = blockedItem?.summary || "Blocked";
+      subClass = "text-[#b91c1c]";
+    } else if (hasWarn) {
+      iconHtml = `<span class="w-7 h-7 rounded-full bg-[#b45309] text-white text-xs font-bold flex items-center justify-center relative z-10">!</span>`;
+      const warnItem = items.find((i) => i.status !== "ok");
+      subText = warnItem?.summary || "Caveat";
+      subClass = "text-[#b45309]";
+    } else if (allOk) {
+      iconHtml = `<span class="w-7 h-7 rounded-full bg-[#111827] text-white text-xs font-bold flex items-center justify-center relative z-10">✓</span>`;
+      const totalMs = items.reduce((acc, i) => acc + (i.duration_ms || 0), 0);
+      const lastSummary = items[items.length - 1]?.summary || "Done";
+      subText = `${lastSummary} (${totalMs.toFixed(0)}ms)`;
+      subClass = "text-[#6b7280]";
     }
+
     return `
-      <div class="p-2 rounded bg-surface-container-lowest border ${border} flex flex-col gap-1" title="${item ? item.summary : ""}">
-        <div class="flex items-center justify-between">
-          <span class="w-1.5 h-1.5 rounded-full ${dot}"></span>
-          <span class="font-mono text-[10px] text-outline">${meta}</span>
-        </div>
-        <div class="font-mono text-[11px] text-on-surface truncate">${n.label}</div>
+      <div class="flex flex-col items-start gap-1.5" title="${escapeHtml(subText)}">
+        ${iconHtml}
+        <div class="text-xs font-semibold text-[#111827] leading-tight">${stage.label}</div>
+        <div class="text-[11px] ${subClass} leading-snug line-clamp-2">${escapeHtml(subText)}</div>
       </div>
     `;
   }).join("");
@@ -100,76 +122,84 @@ async function loadConnections() {
     state.selectedConnectionIds.add(state.connections[0].connection_id);
   }
   renderSidebarConnections();
-  renderConnectionPills();
+  renderAskingAcrossLine();
   renderConnectionsGrid();
   renderGlossaryConnSelect();
 }
 
-function renderSidebarConnections() {
-  document.getElementById("sidebar-conn-count").textContent = `${state.connections.length} Live`;
-  const el = document.getElementById("sidebar-connections");
-  el.innerHTML = state.connections.map((c) => `
-    <div class="flex items-center justify-between p-2 rounded bg-surface-container-low border border-[#232f48]">
-      <div class="min-w-0">
-        <div class="font-mono text-xs text-on-surface truncate">${c.name}</div>
-        <div class="font-mono text-[10px] text-outline-variant uppercase">${c.engine}</div>
-      </div>
-      <span class="w-2 h-2 rounded-full bg-tertiary shrink-0"></span>
-    </div>
-  `).join("");
+function renderAskingAcrossLine() {
+  const line = document.getElementById("asking-across-line");
+  line.textContent = `Asking across ${state.selectedConnectionIds.size} of ${state.connections.length} databases. Change this in the list on the left.`;
 }
 
-function renderConnectionPills() {
-  const el = document.getElementById("connection-selector-pills");
-  el.innerHTML = `<span class="font-mono text-[11px] text-outline mr-1">Target DBs:</span>` + state.connections.map((c) => {
-    const active = state.selectedConnectionIds.has(c.connection_id);
-    return `
-      <button data-cid="${c.connection_id}" class="conn-pill px-2.5 py-1 rounded font-mono text-[11px] border transition-colors ${
-        active
-          ? "bg-[#6366f1]/20 border-[#6366f1] text-primary"
-          : "bg-surface-container-lowest border-[#232f48] text-outline hover:text-on-surface"
-      }">
-        ${c.name} (${c.engine})
-      </button>
-    `;
-  }).join("");
+function renderSidebarConnections() {
+  const el = document.getElementById("sidebar-connections");
+  el.innerHTML = state.connections
+    .map((c) => {
+      const checked = state.selectedConnectionIds.has(c.connection_id);
+      const engineLabel = ENGINE_LABELS[c.engine] || c.engine;
+      const engineColor = c.engine === "mongo" ? "text-[#059669]" : "text-[#2563eb]";
+      const unit = c.engine === "mongo" ? "collections" : "tables";
+      const visibleCount = Object.keys(c.allowlist || {}).length;
+      return `
+        <label class="flex items-start gap-2.5 cursor-pointer select-none">
+          <input type="checkbox" data-cid="${c.connection_id}" class="sidebar-conn-cb mt-0.5 rounded border-[#9ca3af] accent-[#111827]" ${checked ? "checked" : ""} />
+          <div class="min-w-0 leading-snug">
+            <div class="text-xs font-semibold text-[#111827] truncate">${escapeHtml(c.name)}</div>
+            <div class="text-[11px] font-medium ${engineColor}">${engineLabel}</div>
+            <div class="text-[11px] text-[#6b7280]">${visibleCount} ${unit} visible</div>
+            <div class="text-[11px] text-[#374151] mt-0.5">${c.is_read_only ? "✓ Read-only login confirmed" : "! Write risk acknowledged"}</div>
+          </div>
+        </label>
+      `;
+    })
+    .join("");
 
-  el.querySelectorAll(".conn-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const cid = btn.dataset.cid;
-      if (state.selectedConnectionIds.has(cid)) {
-        if (state.selectedConnectionIds.size > 1) state.selectedConnectionIds.delete(cid);
-      } else {
+  el.querySelectorAll(".sidebar-conn-cb").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const cid = cb.dataset.cid;
+      if (cb.checked) {
         state.selectedConnectionIds.add(cid);
+      } else if (state.selectedConnectionIds.size > 1) {
+        state.selectedConnectionIds.delete(cid);
+      } else {
+        cb.checked = true;
       }
-      renderConnectionPills();
+      renderAskingAcrossLine();
     });
   });
 }
 
 function renderConnectionsGrid() {
   const grid = document.getElementById("connections-grid");
-  grid.innerHTML = state.connections.map((c) => `
-    <div class="bg-surface-container border border-[#232f48] rounded-lg p-4 flex flex-col gap-3">
-      <div class="flex items-start justify-between">
-        <div>
-          <div class="text-sm font-semibold text-on-surface">${c.name}</div>
-          <div class="font-mono text-[11px] text-outline">${c.engine.toUpperCase()} • ${c.database}</div>
+  grid.innerHTML = state.connections
+    .map((c) => {
+      const engineLabel = ENGINE_LABELS[c.engine] || c.engine.toUpperCase();
+      return `
+        <div class="bg-white border border-[#e5e7eb] rounded-lg p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-[#111827]">${escapeHtml(c.name)}</div>
+              <div class="text-xs text-[#6b7280]">${engineLabel} • ${escapeHtml(c.database)}</div>
+            </div>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full ${
+              c.is_read_only ? "bg-[#ecfdf5] text-[#059669]" : "bg-[#fef3c7] text-[#b45309]"
+            }">
+              ${c.is_read_only ? "Read-only" : "Write-ack"}
+            </span>
+          </div>
+          <div class="text-[11px] text-[#6b7280] font-mono">
+            Objects: ${c.discovered_objects.length} • Permitted: ${Object.keys(c.allowlist).length} • Hash: ${c.schema_hash}
+          </div>
+          <div class="flex items-center gap-2 pt-2 border-t border-[#f3f4f6]">
+            <button data-cid="${c.connection_id}" class="edit-allowlist-btn px-2.5 py-1 rounded border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-xs font-medium text-[#111827]">Allowlist</button>
+            <button data-cid="${c.connection_id}" class="test-conn-btn px-2.5 py-1 rounded border border-[#d1d5db] bg-white hover:bg-[#f9fafb] text-xs font-medium text-[#111827]">Test</button>
+            <button data-cid="${c.connection_id}" class="del-conn-btn px-2.5 py-1 rounded border border-[#fecaca] bg-[#fef2f2] hover:bg-[#fee2e2] text-[#b91c1c] text-xs font-medium ml-auto">Delete</button>
+          </div>
         </div>
-        <span class="font-mono text-[10px] px-2 py-0.5 rounded ${c.is_read_only ? "bg-tertiary/15 text-tertiary" : "bg-amber-400/15 text-amber-400"}">
-          ${c.is_read_only ? "READ-ONLY" : "WRITE-ACK"}
-        </span>
-      </div>
-      <div class="font-mono text-[11px] text-outline-variant">
-        Objects: ${c.discovered_objects.length} • Permitted: ${Object.keys(c.allowlist).length} • Hash: ${c.schema_hash}
-      </div>
-      <div class="flex items-center gap-2 pt-2 border-t border-[#232f48]">
-        <button data-cid="${c.connection_id}" class="edit-allowlist-btn px-2.5 py-1 rounded bg-surface-container-high hover:bg-[#2d3449] font-mono text-[11px]">Allowlist</button>
-        <button data-cid="${c.connection_id}" class="test-conn-btn px-2.5 py-1 rounded bg-surface-container-low border border-[#232f48] font-mono text-[11px]">Test</button>
-        <button data-cid="${c.connection_id}" class="del-conn-btn px-2.5 py-1 rounded bg-error-container/30 text-error font-mono text-[11px] ml-auto">Delete</button>
-      </div>
-    </div>
-  `).join("");
+      `;
+    })
+    .join("");
 
   grid.querySelectorAll(".edit-allowlist-btn").forEach((b) => {
     b.addEventListener("click", () => openAllowlistEditor(b.dataset.cid));
@@ -203,16 +233,146 @@ function openAllowlistEditor(cid) {
   document.getElementById("allowlist-title").textContent = `Allowlist: ${conn.name}`;
 
   const items = document.getElementById("allowlist-items");
-  items.innerHTML = conn.discovered_objects.map((obj) => {
-    const checked = Boolean(conn.allowlist[obj.name]);
-    return `
-      <label class="flex items-center gap-2 p-2 rounded bg-surface-container-lowest border border-[#232f48] cursor-pointer text-xs font-mono">
-        <input type="checkbox" class="allowlist-obj-cb accent-[#4edea3]" data-obj="${obj.name}" ${checked ? "checked" : ""} />
-        <span class="truncate">${obj.name}</span>
-        <span class="text-outline-variant ml-auto">${obj.columns.length} cols</span>
-      </label>
-    `;
-  }).join("");
+  items.innerHTML = conn.discovered_objects
+    .map((obj) => {
+      const checked = Boolean(conn.allowlist[obj.name]);
+      return `
+        <label class="flex items-center gap-2 p-2.5 rounded-md bg-[#f9fafb] border border-[#e5e7eb] cursor-pointer text-xs">
+          <input type="checkbox" class="allowlist-obj-cb accent-[#111827]" data-obj="${escapeHtml(obj.name)}" ${checked ? "checked" : ""} />
+          <span class="font-mono text-[#111827] truncate">${escapeHtml(obj.name)}</span>
+          <span class="text-[#6b7280] ml-auto font-mono text-[11px]">${obj.columns.length} cols</span>
+        </label>
+      `;
+    })
+    .join("");
+}
+
+function renderQueryTabs(queries = []) {
+  state.lastQueries = queries;
+  state.activeQueryTab = 0;
+  const tabsEl = document.getElementById("query-tabs");
+  const codeEl = document.getElementById("generated-query-code");
+  const joinNote = document.getElementById("join-note");
+
+  if (!queries.length) {
+    tabsEl.innerHTML = "";
+    codeEl.textContent = "-- No query generated";
+    joinNote.classList.add("hidden");
+    return;
+  }
+
+  joinNote.classList.toggle("hidden", queries.length < 2);
+
+  tabsEl.innerHTML = queries
+    .map((q, idx) => {
+      const engine = ENGINE_LABELS[q.dialect || q._engine] || (q.sql ? "SQL" : "MongoDB");
+      const active = idx === state.activeQueryTab;
+      return `
+        <button data-qidx="${idx}" class="qtab-btn pb-2 -mb-px font-medium ${
+          active ? "text-[#111827] border-b-2 border-[#111827]" : "text-[#6b7280] hover:text-[#111827]"
+        }">${engine}</button>
+      `;
+    })
+    .join("");
+
+  const showActiveQuery = () => {
+    const q = state.lastQueries[state.activeQueryTab];
+    if (!q) return;
+    codeEl.textContent = q.sql ? q.sql : JSON.stringify(q, null, 2);
+    tabsEl.querySelectorAll(".qtab-btn").forEach((btn, idx) => {
+      const active = idx === state.activeQueryTab;
+      btn.className = active
+        ? "qtab-btn pb-2 -mb-px font-medium text-[#111827] border-b-2 border-[#111827]"
+        : "qtab-btn pb-2 -mb-px font-medium text-[#6b7280] hover:text-[#111827]";
+    });
+  };
+
+  tabsEl.querySelectorAll(".qtab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.activeQueryTab = Number(btn.dataset.qidx);
+      showActiveQuery();
+    });
+  });
+
+  showActiveQuery();
+}
+
+function renderVerifierPanel(verdict, safe) {
+  const badge = document.getElementById("verifier-badge");
+  const scoreNum = document.getElementById("verifier-score-number");
+  const segmentsEl = document.getElementById("verifier-segments");
+  const breakdownEl = document.getElementById("verifier-breakdown");
+  const caveatBox = document.getElementById("verifier-caveat-box");
+
+  if (!verdict) {
+    badge.classList.remove("hidden");
+    badge.textContent = safe ? "Completed" : "Blocked";
+    badge.className = safe
+      ? "text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#f3f4f6] text-[#374151]"
+      : "text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#fef2f2] text-[#b91c1c]";
+    scoreNum.textContent = "—";
+    breakdownEl.innerHTML = `<div class="text-xs text-[#6b7280]">${safe ? "No verification score recorded." : "Stopped before execution."}</div>`;
+    caveatBox.classList.add("hidden");
+    return;
+  }
+
+  const score = Number(verdict.score || 0);
+  scoreNum.textContent = score.toFixed(2);
+  badge.classList.remove("hidden");
+  if (verdict.ok && score >= 0.8) {
+    badge.textContent = "Verified";
+    badge.className = "text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#ecfdf5] text-[#059669]";
+  } else if (score >= 0.5) {
+    badge.textContent = "Shown with a caveat";
+    badge.className = "text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#fef3c7] text-[#92400e]";
+  } else {
+    badge.textContent = "Low confidence";
+    badge.className = "text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#fef2f2] text-[#b91c1c]";
+  }
+
+  const labels = [
+    { key: "intent_vs_query", title: "Question and query agree" },
+    { key: "result_sanity", title: "Result has the right shape" },
+    { key: "back_translation", title: "Plain-English read-back" },
+    { key: "llm_judge", title: "Second opinion" },
+  ];
+  const shortTitles = ["Query", "Shape", "Read-back", "Second opinion"];
+  const bd = verdict.breakdown || {};
+
+  segmentsEl.innerHTML = labels
+    .map((item, idx) => {
+      const val = Number(bd[item.key] ?? score);
+      const color = val >= 0.8 ? "bg-[#111827]" : val >= 0.5 ? "bg-[#b45309]" : "bg-[#b91c1c]";
+      return `<div><div class="h-1.5 rounded-xs ${color}"></div><div class="text-[10px] text-[#6b7280] mt-1">${shortTitles[idx]}</div></div>`;
+    })
+    .join("");
+
+  breakdownEl.innerHTML = labels
+    .map((item) => {
+      const val = Number(bd[item.key] ?? score);
+      const ok = val >= 0.8;
+      const icon = ok
+        ? `<span class="w-4 h-4 rounded-full bg-[#111827] text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5">✓</span>`
+        : `<span class="w-4 h-4 rounded-full bg-[#b45309] text-white text-[10px] flex items-center justify-center shrink-0 mt-0.5">!</span>`;
+      return `
+        <div class="flex items-start gap-2.5">
+          ${icon}
+          <div>
+            <div class="font-semibold text-[#111827]">${item.title}</div>
+            <div class="text-[11px] text-[#6b7280]">Score: ${Math.round(val * 100)}%</div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  const reasons = verdict.reasons || [];
+  if (reasons.length > 0 && (!verdict.ok || score < 0.85)) {
+    caveatBox.classList.remove("hidden");
+    caveatBox.textContent = reasons.join(" ");
+  } else {
+    caveatBox.classList.add("hidden");
+  }
 }
 
 async function runQuery() {
@@ -220,7 +380,7 @@ async function runQuery() {
   if (!question) return;
   const btn = document.getElementById("run-query-btn");
   btn.disabled = true;
-  btn.textContent = "Running...";
+  btn.textContent = "Asking...";
   try {
     const data = await api("/api/query", {
       method: "POST",
@@ -232,35 +392,14 @@ async function runQuery() {
     });
     renderPipelineTrace(data.trace || []);
     document.getElementById("answer-text").textContent = data.answer || "No answer returned.";
-
-    const badge = document.getElementById("verifier-badge");
-    const breakdown = document.getElementById("verifier-breakdown");
-    if (data.verdict) {
-      badge.textContent = `Score ${data.verdict.score.toFixed(2)} (${data.verdict.ok ? "Verified" : "Unverified"})`;
-      badge.className = data.verdict.ok
-        ? "font-mono text-xs px-2 py-0.5 rounded bg-tertiary/20 text-tertiary"
-        : "font-mono text-xs px-2 py-0.5 rounded bg-amber-400/20 text-amber-400";
-      breakdown.classList.remove("hidden");
-      breakdown.innerHTML = Object.entries(data.verdict.breakdown || {}).map(([k, v]) => `
-        <div class="font-mono text-[11px] flex justify-between bg-surface-container-lowest px-2 py-1 rounded">
-          <span class="text-outline">${k}</span>
-          <span class="text-on-surface">${Math.round(v * 100)}%</span>
-        </div>
-      `).join("");
-    } else {
-      badge.textContent = data.safe ? "Completed" : "Blocked";
-      breakdown.classList.add("hidden");
-    }
-
-    const qText = (data.queries || []).map((q) => q.sql ? q.sql : JSON.stringify(q, null, 2)).join("\n\n");
-    document.getElementById("generated-query-code").textContent = qText || "-- No query generated";
-
+    renderVerifierPanel(data.verdict, data.safe);
+    renderQueryTabs(data.queries || []);
     renderResultsTable(data.columns || [], data.rows || [], data.row_count || 0);
   } catch (e) {
     document.getElementById("answer-text").textContent = `Error: ${e.message}`;
   } finally {
     btn.disabled = false;
-    btn.innerHTML = `<span class="material-symbols-outlined text-[16px]">play_arrow</span><span>Run Query</span>`;
+    btn.textContent = "Ask";
   }
 }
 
@@ -272,34 +411,48 @@ function renderResultsTable(columns, rows, rowCount) {
 
   if (!columns.length) {
     thead.innerHTML = "";
-    tbody.innerHTML = `<tr><td class="p-4 text-outline font-mono text-xs">No tabular rows to display.</td></tr>`;
+    tbody.innerHTML = `<tr><td class="py-4 text-[#6b7280] text-xs">No tabular rows to display.</td></tr>`;
     return;
   }
 
-  thead.innerHTML = `<tr>${columns.map((c) => `<th class="p-2.5 whitespace-nowrap">${c}</th>`).join("")}</tr>`;
-  tbody.innerHTML = rows.map((r) => `
-    <tr class="hover:bg-[#1c263e]">
-      ${columns.map((c) => `<td class="p-2.5 font-mono text-xs whitespace-nowrap">${r[c] ?? "<span class='text-outline-variant'>NULL</span>"}</td>`).join("")}
+  thead.innerHTML = `<tr>${columns.map((c) => `<th class="py-2.5 pr-4 font-medium whitespace-nowrap">${escapeHtml(c)}</th>`).join("")}</tr>`;
+  tbody.innerHTML = rows
+    .map(
+      (r) => `
+    <tr class="hover:bg-[#f9fafb]">
+      ${columns
+        .map((c) => {
+          const val = r[c];
+          return `<td class="py-2.5 pr-4 whitespace-nowrap">${val === null || val === undefined ? "<span class='text-[#9ca3af]'>NULL</span>" : escapeHtml(val)}</td>`;
+        })
+        .join("")}
     </tr>
-  `).join("");
+  `
+    )
+    .join("");
 }
 
 function renderGlossaryConnSelect() {
   const sel = document.getElementById("glossary-conn-select");
-  sel.innerHTML = state.connections.map((c) => `<option value="${c.connection_id}">${c.name}</option>`).join("");
+  sel.innerHTML = state.connections.map((c) => `<option value="${c.connection_id}">${escapeHtml(c.name)}</option>`).join("");
 }
 
 async function loadMemory() {
   const [glossary, examples] = await Promise.all([api("/api/memory/glossary"), api("/api/memory/examples")]);
-  document.getElementById("glossary-list").innerHTML = glossary.map((g) => `
-    <div class="p-2.5 rounded bg-surface-container-lowest border border-[#232f48] flex items-center justify-between gap-2">
+  document.getElementById("glossary-list").innerHTML =
+    glossary
+      .map(
+        (g) => `
+    <div class="p-3 rounded-md bg-[#f9fafb] border border-[#e5e7eb] flex items-center justify-between gap-2">
       <div>
-        <div class="font-mono text-xs text-primary">${g.term}</div>
-        <div class="font-mono text-[11px] text-on-surface-variant">${g.definition}</div>
+        <div class="font-mono text-xs font-semibold text-[#111827]">${escapeHtml(g.term)}</div>
+        <div class="font-mono text-[11px] text-[#4b5563]">${escapeHtml(g.definition)}</div>
       </div>
-      <button data-id="${g.id}" class="del-glossary-btn text-error font-mono text-[11px]">Delete</button>
+      <button data-id="${g.id}" class="del-glossary-btn text-[#b91c1c] hover:underline text-xs font-medium">Delete</button>
     </div>
-  `).join("") || `<div class="text-xs text-outline">No glossary terms yet.</div>`;
+  `
+      )
+      .join("") || `<div class="text-xs text-[#6b7280]">No glossary terms yet.</div>`;
 
   document.querySelectorAll(".del-glossary-btn").forEach((b) => {
     b.addEventListener("click", async () => {
@@ -308,19 +461,24 @@ async function loadMemory() {
     });
   });
 
-  document.getElementById("examples-list").innerHTML = examples.map((ex) => `
-    <div class="p-3 rounded bg-surface-container-lowest border border-[#232f48] flex flex-col gap-2">
+  document.getElementById("examples-list").innerHTML =
+    examples
+      .map(
+        (ex) => `
+    <div class="p-3 rounded-md bg-[#f9fafb] border border-[#e5e7eb] flex flex-col gap-2">
       <div class="flex items-center justify-between">
-        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-secondary">${ex.status.toUpperCase()}</span>
-        <span class="font-mono text-[11px] text-tertiary">Score: ${ex.verifier_score.toFixed(2)}</span>
+        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white border border-[#e5e7eb] text-[#374151]">${escapeHtml(ex.status.toUpperCase())}</span>
+        <span class="font-mono text-[11px] text-[#059669]">Score: ${ex.verifier_score.toFixed(2)}</span>
       </div>
-      <div class="text-xs text-on-surface">${ex.question}</div>
+      <div class="text-xs text-[#111827]">${escapeHtml(ex.question)}</div>
       <div class="flex gap-2">
-        ${ex.status === "candidate" ? `<button data-id="${ex.id}" class="promote-ex-btn px-2 py-1 rounded bg-tertiary/20 text-tertiary font-mono text-[11px]">Approve</button>` : ""}
-        ${ex.status === "candidate" ? `<button data-id="${ex.id}" class="reject-ex-btn px-2 py-1 rounded bg-error-container/30 text-error font-mono text-[11px]">Reject</button>` : ""}
+        ${ex.status === "candidate" ? `<button data-id="${ex.id}" class="promote-ex-btn px-2.5 py-1 rounded bg-[#111827] text-white text-[11px] font-medium">Approve</button>` : ""}
+        ${ex.status === "candidate" ? `<button data-id="${ex.id}" class="reject-ex-btn px-2.5 py-1 rounded border border-[#fecaca] bg-[#fef2f2] text-[#b91c1c] text-[11px] font-medium">Reject</button>` : ""}
       </div>
     </div>
-  `).join("") || `<div class="text-xs text-outline">Run verified queries to populate candidate examples.</div>`;
+  `
+      )
+      .join("") || `<div class="text-xs text-[#6b7280]">Run verified queries to populate candidate examples.</div>`;
 
   document.querySelectorAll(".promote-ex-btn").forEach((b) => {
     b.addEventListener("click", async () => {
@@ -340,22 +498,86 @@ async function loadMemory() {
   });
 }
 
+function classifyAuditOutcome(log) {
+  const et = (log.event_type || "").toLowerCase();
+  if (et.includes("block") || et.includes("reject") || et.includes("error")) return "blocked";
+  if (et.includes("caveat") || et.includes("warn") || et.includes("retry")) return "caveat";
+  return "ok";
+}
+
+function renderAuditTable() {
+  const logs = state.auditLogs;
+  const counts = { all: logs.length, ok: 0, caveat: 0, blocked: 0 };
+  logs.forEach((l) => {
+    counts[classifyAuditOutcome(l)] += 1;
+  });
+
+  const pillsEl = document.getElementById("audit-filter-pills");
+  const filters = [
+    { key: "all", label: `All ${counts.all}` },
+    { key: "ok", label: `Verified ${counts.ok}` },
+    { key: "caveat", label: `With caveat ${counts.caveat}` },
+    { key: "blocked", label: `Blocked ${counts.blocked}` },
+  ];
+  pillsEl.innerHTML = filters
+    .map((f) => {
+      const active = state.auditFilter === f.key;
+      return `<button data-af="${f.key}" class="audit-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+        active ? "bg-[#111827] text-white border-[#111827]" : "bg-white text-[#374151] border-[#d1d5db] hover:bg-[#f9fafb]"
+      }">${f.label}</button>`;
+    })
+    .join("");
+
+  pillsEl.querySelectorAll(".audit-filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.auditFilter = btn.dataset.af;
+      renderAuditTable();
+    });
+  });
+
+  const filtered = state.auditFilter === "all" ? logs : logs.filter((l) => classifyAuditOutcome(l) === state.auditFilter);
+  document.getElementById("audit-count-caption").textContent = `Showing ${filtered.length} of ${logs.length} events`;
+
+  document.getElementById("audit-table-body").innerHTML =
+    filtered
+      .map((l) => {
+        const outcome = classifyAuditOutcome(l);
+        const badge =
+          outcome === "blocked"
+            ? `<span class="inline-flex items-center gap-1.5 text-[#b91c1c] font-medium"><span class="w-4 h-4 rounded-full bg-[#b91c1c] text-white text-[10px] inline-flex items-center justify-center">✕</span>${escapeHtml(l.event_type)}</span>`
+            : outcome === "caveat"
+            ? `<span class="inline-flex items-center gap-1.5 text-[#b45309] font-medium"><span class="w-4 h-4 rounded-full bg-[#b45309] text-white text-[10px] inline-flex items-center justify-center">!</span>${escapeHtml(l.event_type)}</span>`
+            : `<span class="inline-flex items-center gap-1.5 text-[#111827] font-medium"><span class="w-4 h-4 rounded-full bg-[#111827] text-white text-[10px] inline-flex items-center justify-center">✓</span>${escapeHtml(l.event_type)}</span>`;
+        return `
+          <tr class="hover:bg-[#f9fafb]">
+            <td class="py-3 px-4 text-[#6b7280] whitespace-nowrap">${new Date(l.created_at).toLocaleTimeString()}</td>
+            <td class="py-3 px-4 text-[#111827]">${escapeHtml(l.summary)}</td>
+            <td class="py-3 px-4 text-[#6b7280] font-mono text-[11px]">${escapeHtml(l.agent)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">${badge}</td>
+          </tr>
+        `;
+      })
+      .join("") || `<tr><td colspan="4" class="py-6 px-4 text-center text-xs text-[#6b7280]">No activity events yet.</td></tr>`;
+}
+
 async function loadAudit() {
-  const logs = await api("/api/memory/audit");
-  document.getElementById("audit-table-body").innerHTML = logs.map((l) => `
-    <tr>
-      <td class="p-2.5 text-outline">${new Date(l.created_at).toLocaleTimeString()}</td>
-      <td class="p-2.5 text-secondary">${l.event_type}</td>
-      <td class="p-2.5 text-primary">${l.agent}</td>
-      <td class="p-2.5 text-on-surface">${l.summary}</td>
-    </tr>
-  `).join("");
+  state.auditLogs = await api("/api/memory/audit");
+  renderAuditTable();
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
   document.querySelectorAll(".nav-btn").forEach((btn) => {
     btn.addEventListener("click", () => switchView(btn.dataset.view));
   });
+  document.getElementById("sidebar-connect-btn").addEventListener("click", () => switchView("connections"));
+
+  document.querySelectorAll(".example-q-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.getElementById("query-input").value = btn.dataset.q;
+      runQuery();
+    });
+  });
+
   document.getElementById("run-query-btn").addEventListener("click", runQuery);
   document.getElementById("query-input").addEventListener("keydown", (e) => {
     if (e.key === "Enter") runQuery();
@@ -363,6 +585,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("copy-query-btn").addEventListener("click", () => {
     navigator.clipboard.writeText(document.getElementById("generated-query-code").textContent);
   });
+  document.getElementById("copy-snippet-btn").addEventListener("click", () => {
+    navigator.clipboard.writeText(document.getElementById("readonly-sql-snippet").textContent);
+  });
+
   document.getElementById("export-csv-btn").addEventListener("click", () => {
     const { columns, rows } = state.lastResults;
     if (!columns.length) return;
@@ -388,18 +614,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     await loadConnections();
   });
 
-  const modal = document.getElementById("add-conn-modal");
-  document.getElementById("open-add-conn-btn").addEventListener("click", () => {
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-  });
-  ["close-add-conn-btn", "cancel-add-conn-btn"].forEach((id) => {
-    document.getElementById(id).addEventListener("click", () => {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    });
-  });
-
   document.getElementById("add-conn-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
@@ -418,8 +632,6 @@ document.addEventListener("DOMContentLoaded", async () => {
           password: fd.get("password") || null,
         }),
       });
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
       e.target.reset();
       await loadConnections();
     } catch (err) {
@@ -445,5 +657,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("refresh-audit-btn").addEventListener("click", loadAudit);
 
   renderPipelineTrace([]);
+  renderVerifierPanel(null, true);
   await loadConnections();
 });
